@@ -1,11 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Geist_Mono,
-  Josefin_Sans,
-  Nunito,
-} from "next/font/google";
+import { Geist_Mono, Nunito } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { Navbar } from "@/components/layout/navbar";
+import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { JsonLd, personJsonLd, websiteJsonLd } from "@/components/seo/json-ld";
 import { ThemeProvider } from "@/components/theme/provider";
@@ -13,11 +9,6 @@ import "./globals.css";
 
 const nunito = Nunito({
   variable: "--font-nunito",
-  subsets: ["latin"],
-});
-
-const josefinSans = Josefin_Sans({
-  variable: "--font-josefin",
   subsets: ["latin"],
 });
 
@@ -34,14 +25,14 @@ const googleVerification =
   process.env.GOOGLE_SITE_VERIFICATION?.trim() || undefined;
 
 export const metadata: Metadata = {
-  // TODO: replace with custom domain when purchased — update NEXT_PUBLIC_SITE_URL too
+  // TODO: replace with custom domain when purchased, update NEXT_PUBLIC_SITE_URL too
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Dre (0xkhingx) — Software Engineer",
-    template: "%s — 0xkhingx",
+    default: "Dre (0xkhingx) · Software Engineer",
+    template: "%s · 0xkhingx",
   },
   description:
-    "Dre, known online as 0xkhingx, is a software engineer building end-to-end products across web applications, machine learning and product engineering — Python, TypeScript, React/Next.js, from data pipelines and APIs to interfaces and deployment.",
+    "Dre, known online as 0xkhingx, is a software engineer building end-to-end products across web applications, machine learning and product engineering: Python, TypeScript, React/Next.js, from data pipelines and APIs to interfaces and deployment.",
   alternates: {
     canonical: "/",
   },
@@ -66,8 +57,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    siteName: "Dre (0xkhingx) — Software Engineer",
-    title: "Dre (0xkhingx) — Software Engineer",
+    siteName: "Dre (0xkhingx) · Software Engineer",
+    title: "Dre (0xkhingx) · Software Engineer",
     description:
       "Dre, known online as 0xkhingx, is a software engineer building end-to-end products across web applications, machine learning and product engineering.",
     images: [
@@ -75,13 +66,13 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "0xkhingx — Software Engineer",
+        alt: "0xkhingx · Software Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dre (0xkhingx) — Software Engineer",
+    title: "Dre (0xkhingx) · Software Engineer",
     description:
       "Dre, known online as 0xkhingx, is a software engineer building end-to-end products across web applications, machine learning and product engineering.",
     creator: "@0xkhingx",
@@ -97,14 +88,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${nunito.variable} ${josefinSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${nunito.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col font-sans">
+      <body className="font-sans">
         <JsonLd data={[websiteJsonLd(siteUrl), personJsonLd(siteUrl)]} />
         <ThemeProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <SiteFooter />
+          <div className="mx-auto flex min-h-svh w-full max-w-[640px] flex-col px-5 pb-16 pt-12 text-[15px] leading-relaxed sm:pt-20 sm:text-base">
+            <SiteHeader />
+            <main className="mt-16 flex-1 sm:mt-20">{children}</main>
+            <SiteFooter />
+          </div>
         </ThemeProvider>
         <Analytics />
       </body>

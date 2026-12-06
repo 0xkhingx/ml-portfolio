@@ -46,13 +46,13 @@ export interface Project {
   slug: string;
   name: string;
   description: string;
-  /** Repository URL. Omit when the source is private/unpublished — the
+  /** Repository URL. Omit when the source is private/unpublished: the
       case-study page then hides the "View repository" link instead of
       pointing at a 404. */
   href?: string;
   liveUrl?: string;
   summary: string;
-  /** One strong sentence under the title — the 10-second pitch. */
+  /** One strong sentence under the title: the 10-second pitch. */
   tagline?: string;
   /** Quiet hero metadata. */
   year?: string;

@@ -4,7 +4,7 @@ export function formatDate(iso: string): string {
     day: "2-digit",
     timeZone: "UTC",
   }).format(new Date(iso));
-  return formatted.toLowerCase();
+  return formatted;
 }
 
 export function groupByYear<T extends { date: string }>(
@@ -24,4 +24,13 @@ export function groupByYear<T extends { date: string }>(
   }
 
   return [...groups.entries()];
+}
+
+/** "Oct 2026", for dated lists outside the year-grouped writing index. */
+export function formatMonth(iso: string): string {
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(iso));
 }

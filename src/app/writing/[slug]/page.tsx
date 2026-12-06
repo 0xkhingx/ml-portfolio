@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FadeIn } from "@/components/motion/fade-in";
+import { TextLink } from "@/components/ui/text-link";
 import { ShareButtons } from "@/components/writing/share-buttons";
 import { renderMarkdown } from "@/lib/markdown";
 import { getAllPosts, getPostBySlug } from "@/lib/posts";
-import { formatDate } from "@/lib/post-utils";
+import { formatMonth } from "@/lib/post-utils";
 
 interface WritingPostPageProps {
   params: Promise<{ slug: string }>;
@@ -60,34 +59,18 @@ export default async function WritingPostPage({
   const html = await renderMarkdown(body);
 
   return (
-    <div className="mx-auto min-h-screen w-full max-w-2xl px-5 pb-20 pt-28 sm:px-6 sm:pb-24 sm:pt-36 md:pt-44">
-      <FadeIn>
-        <Link
-          href="/writing"
-          className="inline-block text-xs lowercase text-ink transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink sm:text-sm"
-        >
-          ← all writing
-        </Link>
-      </FadeIn>
+    <article>
+      <TextLink href="/writing" className="text-ink">All writing</TextLink>
 
-      <FadeIn delay={0.05} y={16}>
-        <h1 className="mt-8 text-pretty font-heading text-[28px] font-medium leading-[1.1] sm:mt-10 sm:text-4xl md:text-5xl">
-          {post.title}
-        </h1>
-        <p className="mt-3 flex flex-wrap gap-2 text-xs lowercase text-ink sm:mt-4 sm:text-sm">
-          <span>{formatDate(post.date)}</span>
-          <span className="text-mist">·</span>
-          <span>{post.minutes} min read</span>
-        </p>
-      </FadeIn>
+      <h1 className="mt-8 text-pretty text-[1.375rem] font-semibold leading-snug text-foreground">
+        {post.title}
+      </h1>
+      <p className="mt-2 text-[13px] text-ink">
+        {formatMonth(post.date)} · {post.minutes} min read
+      </p>
 
-      <FadeIn delay={0.12} y={16}>
-        <div
-          className="post-body mt-8 sm:mt-10"
-          dangerouslySetInnerHTML={{ __html: html }}
-        />
-        <ShareButtons title={post.title} />
-      </FadeIn>
-    </div>
+      <div className="post-body mt-10" dangerouslySetInnerHTML={{ __html: html }} />
+      <ShareButtons title={post.title} />
+    </article>
   );
 }

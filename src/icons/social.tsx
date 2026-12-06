@@ -69,3 +69,30 @@ export function ResumeIcon({ className }: IconProps) {
     </Base>
   );
 }
+
+export function ArrowRightIcon({ className }: IconProps) {
+  return (
+    <Base className={className}>
+      <path d="M5 12h14" />
+      <path d="m13 6 6 6-6 6" />
+    </Base>
+  );
+}
+
+export function ArrowUpRightIcon({ className }: IconProps) {
+  return (
+    <Base className={className}>
+      <path d="M7 17 17 7" />
+      <path d="M8 7h9v9" />
+    </Base>
+  );
+}
+
+export function CalendarIcon({ className }: IconProps) {
+  return (
+    <Base className={className}>
+      <rect width="18" height="18" x="3" y="4" rx="2" />
+      <path d="M16 2v4M8 2v4M3 10h18" />
+    </Base>
+  );
+}

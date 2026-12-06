@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "0xkhingx",
     short_name: "0xkhingx",
     description:
-      "Dre (0xkhingx) — software engineer building end-to-end products across the web and machine learning.",
+      "Dre (0xkhingx) is a software engineer building end-to-end products across the web and machine learning.",
     start_url: "/",
     display: "standalone",
     background_color: "#fffdf6",

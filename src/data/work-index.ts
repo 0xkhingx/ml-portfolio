@@ -16,7 +16,7 @@ export interface WorkItem {
   name: string;
   blurb: string;
   categories: WorkCategory[];
-  /** Omit when unknown — the row simply hides the year. */
+  /** Omit when unknown, the row simply hides the year. */
   year?: string;
   /** Path under /public. Omit when no visual is available yet. */
   cover?: string;
