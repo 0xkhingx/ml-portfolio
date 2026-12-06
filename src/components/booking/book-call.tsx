@@ -8,7 +8,7 @@ import { useTheme } from "@/components/theme/provider";
 /**
  * Initializes the Cal.com popup embed for our namespace and keeps the
  * embed theme in sync with the site theme. Safe to call from every
- * trigger — `getCalApi` caches per namespace.
+ * trigger: `getCalApi` caches per namespace.
  */
 export function useCalPopup() {
   const { theme } = useTheme();
@@ -41,7 +41,7 @@ interface BookCallTriggerProps
 /**
  * Opens the Cal.com booking flow in a modal. Rendered as a native
  * `<button>`, so it is keyboard-focusable and activatable by default.
- * Style it like surrounding links — no floating button, no widget.
+ * Style it like surrounding links: no floating button, no widget.
  */
 export function BookCallTrigger({
   children,

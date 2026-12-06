@@ -47,7 +47,7 @@ export function websiteJsonLd(siteUrl: string) {
     "@type": "WebSite",
     "@id": `${siteUrl}${WEBSITE_ID}`,
     url: siteUrl,
-    name: "Dre (0xkhingx) — Software Engineer",
+    name: "Dre (0xkhingx) · Software Engineer",
     alternateName: "0xkhingx",
     author: {
       "@id": `${siteUrl}${PERSON_ID}`,
