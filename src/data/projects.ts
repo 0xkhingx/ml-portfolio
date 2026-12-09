@@ -89,6 +89,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "kynigma",
     name: "Kynigma",
+    liveUrl: "https://kynigma.agency",
     // No public repository: source lives in a private studio repo.
     // The case study at /work/kynigma is the canonical record; omitting
     // `href` hides the "View repository" link instead of 404ing.

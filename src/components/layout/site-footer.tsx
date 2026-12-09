@@ -1,4 +1,5 @@
 import { BookCallTrigger } from "@/components/booking/book-call";
+import { LagosTime } from "@/components/lab/lagos-time";
 import { LinkIcon, TextLink, type LinkIconName } from "@/components/ui/text-link";
 import { EMAIL, SOCIALS } from "@/data/socials";
 
@@ -9,7 +10,7 @@ const FOOTER_SOCIALS = SOCIALS.filter((link) =>
 export function SiteFooter() {
   return (
     <footer id="contact" aria-labelledby="contact-heading" className="mt-24 scroll-mt-8 sm:mt-28">
-      <h2 id="contact-heading" className="text-ink">Elsewhere</h2>
+      <h2 id="contact-heading" className="-rotate-1 font-hand text-[22px] leading-none text-foreground">elsewhere</h2>
       <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
         <TextLink href={`mailto:${EMAIL}`}>{EMAIL}</TextLink>
         <BookCallTrigger className="text-link cursor-pointer">
@@ -22,6 +23,7 @@ export function SiteFooter() {
           </TextLink>
         ))}
       </p>
+      <LagosTime />
       <p className="mt-10 text-[13px] text-ink">
         © {new Date().getFullYear()} Oluwadamilare Ogundele
       </p>
