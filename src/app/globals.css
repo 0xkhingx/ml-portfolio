@@ -300,3 +300,56 @@ body::before {
 .post-body .shiki span {
   color: var(--shiki-dark);
 }
+
+.post-body img {
+  width: 100%;
+  height: auto;
+  margin-top: 1.75rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+.post-body table {
+  width: 100%;
+  margin-top: 1.5rem;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.post-body th,
+.post-body td {
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid color-mix(in srgb, var(--mist) 45%, transparent);
+}
+
+.post-body th {
+  font-family: var(--font-geist-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.post-body td:first-child {
+  color: var(--foreground);
+  white-space: nowrap;
+}
+
+.post-body td:last-child {
+  color: var(--ink);
+  white-space: normal;
+}
+
+@media (max-width: 640px) {
+  .post-body table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+.post-body table + p,
+.post-body table + ul {
+  margin-top: 1.75rem;
+}
