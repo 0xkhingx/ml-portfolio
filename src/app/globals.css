@@ -1,20 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  /* Palette: cream FFFDF6 · lilac E2D4E0 · mist 949AB1 · slate 7C7E9D · ink 4C5372.
-     Body text uses a deeper step of the ink hue so translucent
-     labels (foreground/60 etc.) stay legible on cream. */
-  --background: #fffdf6;
-  --foreground: #2b3049;
-  --cream: #fffdf6;
-  --lilac: #e2d4e0;
-  --mist: #949ab1;
-  --slate: #7c7e9d;
-  --ink: #4c5372;
+  /* Dark, quiet ground. Names kept from the cream palette so every page re-tints at once:
+     cream = page, lilac = raised surface, mist/slate = rules and markers, ink = muted text,
+     accent = the old lilac, lifted to glow on dark. */
+  --background: #141415;
+  --foreground: #e9e6e1;
+  --cream: #141415;
+  --lilac: #1f1e22;
+  --mist: #57565e;
+  --slate: #7b7a84;
+  --ink: #9c9ba4;
+  --accent: #cdb8e6;
+  /* Hints of colour, used sparingly: stickers, notes, status dots. */
+  --coral: #f2a48e;
+  --mint: #9fd9b4;
+  --amber: #ecc477;
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
   font-size: 17px;
 }
 
@@ -32,8 +37,13 @@ html {
   --color-mist: var(--mist);
   --color-slate: var(--slate);
   --color-ink: var(--ink);
-  --font-sans: var(--font-nunito);
+  --color-accent: var(--accent);
+  --color-coral: var(--coral);
+  --color-mint: var(--mint);
+  --color-amber: var(--amber);
+  --font-sans: var(--font-geist);
   --font-mono: var(--font-geist-mono);
+  --font-hand: var(--font-kalam);
 }
 
 body {
@@ -41,8 +51,8 @@ body {
   color: var(--foreground);
 }
 
-/* Subtle palette wash, fixed behind all content. A fixed pseudo-element
-   instead of background-attachment: fixed, which iOS ignores. */
+/* Faint grain plus one lilac glow at the top, fixed behind all content.
+   A fixed pseudo-element instead of background-attachment: fixed, which iOS ignores. */
 body::before {
   content: "";
   position: fixed;
@@ -50,16 +60,76 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(60% 50% at 0% 0%, rgb(226 212 224 / 0.55), transparent 70%),
-    radial-gradient(50% 45% at 100% 10%, rgb(148 154 177 / 0.22), transparent 70%),
-    radial-gradient(70% 55% at 85% 100%, rgb(226 212 224 / 0.45), transparent 70%),
-    radial-gradient(45% 40% at 5% 95%, rgb(124 126 157 / 0.14), transparent 70%),
-    var(--cream);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"),
+    radial-gradient(60% 40% at 50% -5%, rgb(205 184 230 / 0.07), transparent 70%),
+    var(--background);
 }
 
 ::selection {
-  background: var(--lilac);
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
   color: var(--foreground);
+}
+
+/* ---------- Lab toy controls ---------- */
+.chip {
+  border-radius: 999px;
+  padding: 0.2rem 0.75rem;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mist) 70%, transparent);
+  transition: color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.chip:hover {
+  color: var(--foreground);
+}
+
+.chip[aria-pressed="true"] {
+  color: var(--background);
+  background: var(--accent);
+  box-shadow: none;
+}
+
+.chip:focus-visible,
+.range:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.range {
+  appearance: none;
+  width: 100%;
+  height: 1.25rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: color-mix(in srgb, var(--mist) 70%, transparent);
+  border-radius: 2px;
+}
+
+.range::-moz-range-track {
+  height: 2px;
+  background: color-mix(in srgb, var(--mist) 70%, transparent);
+}
+
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--foreground);
+  box-shadow: 0 0 0 3px var(--lilac);
+}
+
+.range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--foreground);
 }
 
 /* ---------- Text links: underline + a small glyph that fades in on hover ---------- */
@@ -228,5 +298,5 @@ body::before {
 }
 
 .post-body .shiki span {
-  color: var(--shiki-light);
+  color: var(--shiki-dark);
 }

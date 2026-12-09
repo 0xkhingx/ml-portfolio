@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Nunito } from "next/font/google";
+import { Geist, Geist_Mono, Kalam } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -7,8 +7,15 @@ import { JsonLd, personJsonLd, websiteJsonLd } from "@/components/seo/json-ld";
 import { ThemeProvider } from "@/components/theme/provider";
 import "./globals.css";
 
-const nunito = Nunito({
-  variable: "--font-nunito",
+const geist = Geist({
+  variable: "--font-geist",
+  subsets: ["latin"],
+});
+
+// Handwriting for the margin notes and the trail labels.
+const kalam = Kalam({
+  variable: "--font-kalam",
+  weight: ["400", "700"],
   subsets: ["latin"],
 });
 
@@ -81,14 +88,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fffdf6",
+  themeColor: "#141415",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${nunito.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geist.variable} ${geistMono.variable} ${kalam.variable} h-full antialiased`}
     >
       <body className="font-sans">
         <JsonLd data={[websiteJsonLd(siteUrl), personJsonLd(siteUrl)]} />

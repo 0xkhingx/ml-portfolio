@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 
-/** A quiet labelled block: small ink heading, content below. */
+/** A labelled block: a handwritten heading, content below. */
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   const id = `${title.toLowerCase().replace(/\W+/g, "-")}-heading`;
   return (
     <section aria-labelledby={id} className="mt-20 sm:mt-24">
-      <h2 id={id} className="text-ink">{title}</h2>
+      <h2 id={id} className="-rotate-1 font-hand text-[22px] leading-none text-foreground">{title}</h2>
       <div className="mt-6">{children}</div>
     </section>
   );

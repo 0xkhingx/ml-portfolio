@@ -1,29 +1,96 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import { BookCallTrigger } from "@/components/booking/book-call";
+import { HandNote } from "@/components/lab/hand-note";
+import { LagosSunSticker, Sticker } from "@/components/lab/sticker";
+import { WorkRows, type WorkRow } from "@/components/lab/work-rows";
 import { Section } from "@/components/ui/section";
 import { LinkIcon, TextLink } from "@/components/ui/text-link";
 import { EXPERIENCE } from "@/data/experience";
+import { getProjectBySlug } from "@/data/projects";
 import { SHOWCASE } from "@/data/showcase";
 import { EMAIL, RESUME_URL, SOCIALS } from "@/data/socials";
 import { getAllPosts } from "@/lib/posts";
 import { formatMonth } from "@/lib/post-utils";
 
 const social = (label: string) => SOCIALS.find((s) => s.label === label)?.href ?? "#";
+const shot = (slug: string, i: number) => SHOWCASE.find((p) => p.slug === slug)!.shots[i];
 
-/** One telling screen per product, shown apart from the list: [slug, shot index]. */
-const SCREENS: [string, number][] = [
-  ["matchday", 3],
-  ["architektureart", 2],
-  ["solar-system", 2],
-  ["moodmix", 1],
-  ["kynigma", 0],
-  ["attune", 0],
+interface Experiment {
+  name: string;
+  href: string;
+  linkLabel: string;
+  role: string;
+  year: string;
+  stack: string;
+  icon: string;
+  blurb: string;
+  image: { src: string; alt: string };
+  /** Slapped on the screenshot's corners: top right, then bottom left. */
+  stickers: [ReactNode, ReactNode];
+  scribble: string;
+}
+
+/** Sticker numbers come straight from the repos' READMEs; the Lagos one is live. */
+const EXPERIMENTS: Experiment[] = [
+  {
+    name: "Matchday",
+    href: "/work/matchday",
+    linkLabel: "case study",
+    role: "ML engineering",
+    year: "2026",
+    stack: "xgboost · fastapi · next.js",
+    icon: "/images/work/matchday/icon.svg",
+    blurb:
+      "Calls every fixture in Europe's top five leagues from pre-match signal only, no odds, then grades itself in public against the bookmaker, log-loss and all.",
+    image: shot("matchday", 0),
+    stickers: [
+      <Sticker key="a" tone="mint" className="rotate-6">beats naive by 0.09 log-loss</Sticker>,
+      <Sticker key="b" tone="lilac" className="-rotate-3">zero odds as input</Sticker>,
+    ],
+    scribble: "still loses to the bookie, and says so",
+  },
+  {
+    name: "Solar System",
+    href: "https://solar-system-three-swart.vercel.app",
+    linkLabel: "live app",
+    role: "Interactive tour",
+    year: "2026",
+    stack: "three.js · ephemeris",
+    icon: "/images/work/solar-system/icon.svg",
+    blurb:
+      "A tour from the Big Bang down to the surface of eight worlds, with Earth lit by where the Sun really is right now.",
+    image: shot("solar-system", 2),
+    stickers: [
+      <LagosSunSticker key="a" className="-rotate-6" />,
+      <Sticker key="b" tone="coral" className="rotate-3">8 worlds to land on</Sticker>,
+    ],
+    scribble: "it knows what time it is",
+  },
 ];
 
-const screens = SCREENS.flatMap(([slug, i]) => {
-  const project = SHOWCASE.find((p) => p.slug === slug);
-  const shot = project?.shots[i];
-  return project && shot ? [{ project, shot }] : [];
+/** The rest of the work, as rows that unfold. Copy and screens come from the shared data files. */
+const ROW_SLUGS = ["architektureart", "moodmix", "nigerian-lang-classifier", "mnist-nn-scratch", "firstpass", "kynigma", "attune"];
+
+const ROWS: WorkRow[] = ROW_SLUGS.flatMap((slug) => {
+  const show = SHOWCASE.find((p) => p.slug === slug);
+  const project = getProjectBySlug(slug);
+  if (!show && !project) return [];
+  const cover = project?.cover ? { src: project.cover, alt: `${project.name} preview` } : undefined;
+  return [
+    {
+      slug,
+      name: show?.name ?? project!.name,
+      role: project?.role ?? "Design engineering · web app",
+      year: project?.year,
+      line: show?.line ?? project!.description,
+      href: project ? `/work/${slug}` : show!.href!,
+      linkLabel: project ? "case study" : "live app",
+      icon: show?.icon,
+      image: show?.shots[0] ?? cover,
+      status: show?.status ? "building" : project?.liveUrl || show?.external ? "live" : "code",
+    },
+  ];
 });
 
 export default function HomePage() {
@@ -31,15 +98,20 @@ export default function HomePage() {
 
   return (
     <>
-      <div className="space-y-4 text-pretty text-foreground">
-        <h1>I build software for the web and machine learning.</h1>
+      <p className="font-mono text-[12px] uppercase tracking-wider text-ink">
+        6.52°N 3.38°E · Lagos · UTC+1
+      </p>
+
+      <div className="mt-6 space-y-4 text-pretty text-ink">
+        <h1 className="text-xl text-foreground sm:text-2xl">
+          I build software for the web and machine learning.
+        </h1>
         <p>
           I&rsquo;m Dre, 0xkhingx online. I take products from data and models
-          through to the interface people use, most recently{" "}
-          <TextLink href="/work/matchday">Matchday</TextLink>, football
-          predictions benchmarked in public against the bookmaker. Right now I
-          do bioinformatics and ML research at Obafemi Awolowo University, and
-          take on freelance work.
+          through to the interface people use, and I like proving the model
+          honest before I make it pretty. Right now I do bioinformatics and ML
+          research at <span className="text-foreground">Obafemi Awolowo University</span>,
+          and take on freelance work.
         </p>
         <p>
           I&rsquo;m on <TextLink href={social("github")} icon="github">GitHub</TextLink>,{" "}
@@ -54,32 +126,53 @@ export default function HomePage() {
         </p>
       </div>
 
-      <Section title="Work">
-        <ul className="space-y-6">
-          {SHOWCASE.map((project) => (
-            <li key={project.slug}>
-              <div className="flex items-baseline justify-between gap-4">
-                {project.href ? (
-                  <TextLink href={project.href}>{project.name}</TextLink>
-                ) : (
-                  <span className="text-foreground">{project.name}</span>
-                )}
-                {project.status ? (
-                  <span className="shrink-0 text-[13px] text-ink">{project.status}</span>
-                ) : null}
+      <Section title="experiments">
+        <ul className="space-y-20">
+          {EXPERIMENTS.map((x) => (
+            <li key={x.name}>
+              <div className="flex items-center gap-3">
+                <span className="grid h-7 w-7 shrink-0 place-items-center overflow-hidden rounded-md bg-lilac ring-1 ring-white/10">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- tiny local svg, no optimisation needed */}
+                  <img src={x.icon} alt="" className="h-4.5 w-4.5" />
+                </span>
+                <span className="font-medium text-foreground">{x.name}</span>
+                <span className="hidden text-ink sm:inline">{x.role}</span>
+                <span className="ml-auto font-mono text-[12px] text-ink">{x.year}</span>
               </div>
-              <p className="mt-0.5 text-pretty text-ink">{project.line}</p>
+              <p className="mt-3 text-pretty text-ink">{x.blurb}</p>
+
+              <figure className="mt-6">
+                <div className="relative">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-xl ring-1 ring-white/10">
+                    <Image src={x.image.src} alt={x.image.alt} fill sizes="(max-width: 680px) 100vw, 640px" className="object-cover object-top" />
+                  </div>
+                  <div className="pointer-events-none absolute -right-2 -top-3 sm:-right-4">{x.stickers[0]}</div>
+                  <div className="pointer-events-none absolute -bottom-3 left-3 sm:-left-3">{x.stickers[1]}</div>
+                </div>
+                <figcaption className="mt-6 text-right">
+                  <HandNote>{x.scribble}</HandNote>
+                </figcaption>
+              </figure>
+
+              <div className="mt-4 flex items-baseline justify-between gap-4">
+                <TextLink href={x.href} className="text-[14px]">{x.linkLabel}</TextLink>
+                <span className="font-mono text-[11px] text-ink">{x.stack}</span>
+              </div>
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section title="work">
+        <WorkRows rows={ROWS} />
         <TextLink href="/work" className="mt-8 inline-block">All work and case studies</TextLink>
       </Section>
 
-      <Section title="Experience">
+      <Section title="experience">
         <ul className="space-y-4">
           {EXPERIENCE.map((entry) => (
             <li key={entry.org} className="grid gap-x-6 sm:grid-cols-[8.5rem_1fr]">
-              <span className="text-ink tabular-nums">{entry.period}</span>
+              <span className="font-mono text-[13px] text-ink tabular-nums sm:pt-0.5">{entry.period}</span>
               <span>
                 <span className="text-foreground">{entry.role}</span>
                 <span className="block text-ink">{entry.org}</span>
@@ -90,11 +183,11 @@ export default function HomePage() {
       </Section>
 
       {posts.length > 0 ? (
-        <Section title="Writing">
+        <Section title="writing">
           <ul className="space-y-3">
             {posts.map((post) => (
               <li key={post.slug} className="grid gap-x-6 sm:grid-cols-[8.5rem_1fr]">
-                <span className="text-ink tabular-nums">{formatMonth(post.date)}</span>
+                <span className="font-mono text-[13px] text-ink tabular-nums sm:pt-0.5">{formatMonth(post.date)}</span>
                 <span>
                   <TextLink href={`/writing/${post.slug}`}>{post.title}</TextLink>
                 </span>
@@ -104,28 +197,6 @@ export default function HomePage() {
           <TextLink href="/writing" className="mt-6 inline-block">All writing</TextLink>
         </Section>
       ) : null}
-
-      <Section title="Screens">
-        <div className="space-y-12">
-          {screens.map(({ project, shot }) => (
-            <figure key={shot.src}>
-              <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-lilac/50 ring-1 ring-ink/10">
-                {/* The caption describes the screen, so the image itself stays decorative. */}
-                <Image
-                  src={shot.src}
-                  alt=""
-                  fill
-                  sizes="(max-width: 680px) 100vw, 640px"
-                  className="object-cover object-top"
-                />
-              </div>
-              <figcaption className="mt-3 text-pretty text-[13px] text-ink">
-                <span className="text-foreground">{project.name}</span> · {shot.alt}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </Section>
     </>
   );
 }
