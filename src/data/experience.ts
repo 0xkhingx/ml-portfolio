@@ -7,6 +7,13 @@ export const MANIFESTO =
 
 export const EXPERIENCE: Experience[] = [
   {
+    role: "Frontend engineering intern",
+    org: "Nannoy",
+    href: "https://nannoy.com",
+    period: "2026 to present",
+    summary: "Frontend engineering for the Nannoy product.",
+  },
+  {
     role: "Bioinformatics & ML researcher",
     org: "Obafemi Awolowo University",
     period: "2025 to present",
@@ -16,6 +23,7 @@ export const EXPERIENCE: Experience[] = [
   {
     role: "Machine learning fellow",
     org: "Electric Sheep Africa",
+    href: "https://electricsheep.africa/",
     period: "2025 to 2026",
     summary:
       "Intensive program covering supervised learning, neural networks, and model deployment, bringing AI skills into a full-stack toolkit.",

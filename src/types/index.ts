@@ -91,6 +91,8 @@ export interface Project {
 export interface Experience {
   role: string;
   org: string;
+  /** The org's product or site; the name links there when set. */
+  href?: string;
   period: string;
   summary: string;
 }

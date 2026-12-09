@@ -175,7 +175,9 @@ export default function HomePage() {
               <span className="font-mono text-[13px] text-ink tabular-nums sm:pt-0.5">{entry.period}</span>
               <span>
                 <span className="text-foreground">{entry.role}</span>
-                <span className="block text-ink">{entry.org}</span>
+                <span className="block text-ink">
+                  {entry.href ? <TextLink href={entry.href}>{entry.org}</TextLink> : entry.org}
+                </span>
               </span>
             </li>
           ))}
