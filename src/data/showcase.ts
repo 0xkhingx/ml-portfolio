@@ -118,6 +118,18 @@ export const SHOWCASE: Showcase[] = [
       "Attune home page, A musical ear, one round at a time, with a playable interval drill",
     ], "v2"),
   },
+  {
+    slug: "art-museum",
+    name: "Art Museum",
+    line: "A spatial, visionOS-style gallery in the browser: Van Gogh, Monet and Hokusai on bent glass cards in a room.",
+    href: "https://art-museum-olive.vercel.app",
+    linkLabel: "Live app",
+    external: true,
+    icon: "/images/work/art-museum/icon.svg",
+    shots: rail("art-museum", [
+      "The Starry Night on a glass card in the gallery, with Van Gogh's other works curving away on either side",
+    ]),
+  },
 ];
 
 export const HOME_SHOWCASE = ["matchday", "architektureart", "moodmix", "kynigma"];
