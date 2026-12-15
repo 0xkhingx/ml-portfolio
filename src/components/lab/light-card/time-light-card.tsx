@@ -256,6 +256,7 @@ export function TimeLightCard({
               style={{ background: 'var(--dot)' }}
             />
             <span className="ml-[3cqw] tabular-nums">intensity: {day.intensity}%</span>
+            {onEdit && (
             <button
               type="button"
               onClick={onEdit}
@@ -264,6 +265,7 @@ export function TimeLightCard({
             >
               edit
             </button>
+            )}
           </div>
         </div>
       </div>

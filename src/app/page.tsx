@@ -26,6 +26,8 @@ interface Experiment {
   stack: string;
   icon: string;
   blurb: string;
+  /** Small pieces sit two to a row, below the full-width ones. */
+  pair?: boolean;
   /** A screenshot, or the live thing itself when it runs on the page. */
   image?: { src: string; alt: string };
   demo?: ReactNode;
@@ -72,6 +74,7 @@ const EXPERIMENTS: Experiment[] = [
   },
   {
     name: "Art Museum",
+    pair: true,
     href: "https://art-museum-olive.vercel.app",
     linkLabel: "live app",
     role: "Spatial gallery",
@@ -89,6 +92,7 @@ const EXPERIMENTS: Experiment[] = [
   },
   {
     name: "Light card",
+    pair: true,
     href: "https://github.com/0xkhingx/light-card",
     linkLabel: "code",
     role: "UI component",
@@ -96,7 +100,7 @@ const EXPERIMENTS: Experiment[] = [
     stack: "react · tailwind",
     icon: "/images/work/light-card/icon.svg",
     blurb:
-      "A lighting-control card whose light follows the time of day, from a peach sunrise to a sleeping moon under stars. Drag the day, or poke the sun.",
+      "A lighting-control card whose light follows the time of day, from a peach sunrise to a sleeping moon under stars. Play the day, or poke the sun.",
     demo: <LightCardEmbed />,
     stickers: [
       <Sticker key="a" tone="amber" className="rotate-6">runs on your clock</Sticker>,
@@ -129,6 +133,53 @@ const ROWS: WorkRow[] = ROW_SLUGS.flatMap((slug) => {
     },
   ];
 });
+
+/** Full width by default; paired pieces get a taller 4:5 frame so a screenshot and a live demo line up. */
+function ExperimentItem({ x, pair = false }: { x: Experiment; pair?: boolean }) {
+  const frame = `relative overflow-hidden rounded-xl ring-1 ring-white/10 ${pair ? "aspect-[4/5]" : "aspect-[16/10]"}`;
+  return (
+    <>
+      <div className="flex items-center gap-3">
+        <span className="grid h-7 w-7 shrink-0 place-items-center overflow-hidden rounded-md bg-lilac ring-1 ring-white/10">
+          {/* eslint-disable-next-line @next/next/no-img-element -- tiny local svg, no optimisation needed */}
+          <img src={x.icon} alt="" className="h-4.5 w-4.5" />
+        </span>
+        <span className="font-medium text-foreground">{x.name}</span>
+        <span className={pair ? "hidden" : "hidden text-ink sm:inline"}>{x.role}</span>
+        <span className="ml-auto font-mono text-[12px] text-ink">{x.year}</span>
+      </div>
+      <p className={`mt-3 text-pretty text-ink ${pair ? "text-[15px]" : ""}`}>{x.blurb}</p>
+
+      <figure className="mt-6">
+        <div className="relative">
+          {x.demo ? (
+            <div className={frame}>{x.demo}</div>
+          ) : x.image ? (
+            <div className={frame}>
+              <Image
+                src={x.image.src}
+                alt={x.image.alt}
+                fill
+                sizes={pair ? "(max-width: 640px) 100vw, 320px" : "(max-width: 680px) 100vw, 640px"}
+                className={`object-cover ${pair ? "object-center" : "object-top"}`}
+              />
+            </div>
+          ) : null}
+          <div className="pointer-events-none absolute -right-2 -top-3 sm:-right-4">{x.stickers[0]}</div>
+          <div className="pointer-events-none absolute -bottom-3 left-3 sm:-left-3">{x.stickers[1]}</div>
+        </div>
+        <figcaption className="mt-6 text-right">
+          <HandNote>{x.scribble}</HandNote>
+        </figcaption>
+      </figure>
+
+      <div className="mt-4 flex items-baseline justify-between gap-4">
+        <TextLink href={x.href} className="text-[14px]">{x.linkLabel}</TextLink>
+        <span className="font-mono text-[11px] text-ink">{x.stack}</span>
+      </div>
+    </>
+  );
+}
 
 export default function HomePage() {
   const posts = getAllPosts().slice(0, 3);
@@ -165,40 +216,16 @@ export default function HomePage() {
 
       <Section title="experiments">
         <ul className="space-y-20">
-          {EXPERIMENTS.map((x) => (
+          {EXPERIMENTS.filter((x) => !x.pair).map((x) => (
             <li key={x.name}>
-              <div className="flex items-center gap-3">
-                <span className="grid h-7 w-7 shrink-0 place-items-center overflow-hidden rounded-md bg-lilac ring-1 ring-white/10">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- tiny local svg, no optimisation needed */}
-                  <img src={x.icon} alt="" className="h-4.5 w-4.5" />
-                </span>
-                <span className="font-medium text-foreground">{x.name}</span>
-                <span className="hidden text-ink sm:inline">{x.role}</span>
-                <span className="ml-auto font-mono text-[12px] text-ink">{x.year}</span>
-              </div>
-              <p className="mt-3 text-pretty text-ink">{x.blurb}</p>
-
-              <figure className="mt-6">
-                <div className="relative">
-                  {x.demo ? (
-                    <div className="overflow-hidden rounded-xl ring-1 ring-white/10">{x.demo}</div>
-                  ) : x.image ? (
-                    <div className="relative aspect-[16/10] overflow-hidden rounded-xl ring-1 ring-white/10">
-                      <Image src={x.image.src} alt={x.image.alt} fill sizes="(max-width: 680px) 100vw, 640px" className="object-cover object-top" />
-                    </div>
-                  ) : null}
-                  <div className="pointer-events-none absolute -right-2 -top-3 sm:-right-4">{x.stickers[0]}</div>
-                  <div className="pointer-events-none absolute -bottom-3 left-3 sm:-left-3">{x.stickers[1]}</div>
-                </div>
-                <figcaption className="mt-6 text-right">
-                  <HandNote>{x.scribble}</HandNote>
-                </figcaption>
-              </figure>
-
-              <div className="mt-4 flex items-baseline justify-between gap-4">
-                <TextLink href={x.href} className="text-[14px]">{x.linkLabel}</TextLink>
-                <span className="font-mono text-[11px] text-ink">{x.stack}</span>
-              </div>
+              <ExperimentItem x={x} />
+            </li>
+          ))}
+        </ul>
+        <ul className="mt-20 grid gap-x-8 gap-y-20 sm:grid-cols-2">
+          {EXPERIMENTS.filter((x) => x.pair).map((x) => (
+            <li key={x.name}>
+              <ExperimentItem x={x} pair />
             </li>
           ))}
         </ul>

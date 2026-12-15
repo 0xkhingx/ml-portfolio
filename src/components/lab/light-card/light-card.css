@@ -71,39 +71,3 @@
   .light-rise, .light-poke, .light-ping, .light-swap, .light-spin-back { animation: none; }
 }
 
-/* Day scrubber: the painted track sits behind; the input only draws the thumb */
-.day-scrub {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 100%;
-  height: 26px;
-  margin: 0;
-  background: transparent;
-  cursor: grab;
-}
-.day-scrub:active { cursor: grabbing; }
-.day-scrub::-webkit-slider-runnable-track { height: 26px; background: transparent; }
-.day-scrub::-moz-range-track { height: 26px; background: transparent; }
-.day-scrub::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  box-sizing: border-box;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  border: 2.5px solid var(--ink);
-  background: var(--card);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
-  transition: transform 0.15s ease;
-}
-.day-scrub::-moz-range-thumb {
-  box-sizing: border-box;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  border: 2.5px solid var(--ink);
-  background: var(--card);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
-}
-.day-scrub:hover::-webkit-slider-thumb { transform: scale(1.08); }
-.day-scrub:active::-webkit-slider-thumb { transform: scale(0.94); }
-.day-scrub:focus-visible { outline: 2px solid var(--dot); outline-offset: 4px; border-radius: 999px; }
