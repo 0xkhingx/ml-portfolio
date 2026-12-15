@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { BookCallTrigger } from "@/components/booking/book-call";
 import { HandNote } from "@/components/lab/hand-note";
+import { LightCardEmbed } from "@/components/lab/light-card/light-card-embed";
 import { LagosSunSticker, Sticker } from "@/components/lab/sticker";
 import { WorkRows, type WorkRow } from "@/components/lab/work-rows";
 import { Section } from "@/components/ui/section";
@@ -25,7 +26,9 @@ interface Experiment {
   stack: string;
   icon: string;
   blurb: string;
-  image: { src: string; alt: string };
+  /** A screenshot, or the live thing itself when it runs on the page. */
+  image?: { src: string; alt: string };
+  demo?: ReactNode;
   /** Slapped on the screenshot's corners: top right, then bottom left. */
   stickers: [ReactNode, ReactNode];
   scribble: string;
@@ -66,6 +69,40 @@ const EXPERIMENTS: Experiment[] = [
       <Sticker key="b" tone="coral" className="rotate-3">8 worlds to land on</Sticker>,
     ],
     scribble: "it knows what time it is",
+  },
+  {
+    name: "Art Museum",
+    href: "https://art-museum-olive.vercel.app",
+    linkLabel: "live app",
+    role: "Spatial gallery",
+    year: "2026",
+    stack: "html · css · js",
+    icon: "/images/work/art-museum/icon.svg",
+    blurb:
+      "A visionOS-style gallery in the browser: glass toolbars, a carousel of bent cards and a room behind them. Van Gogh, Monet and Hokusai, eight works each.",
+    image: shot("art-museum", 0),
+    stickers: [
+      <Sticker key="a" tone="mint" className="rotate-3">24 public-domain works</Sticker>,
+      <Sticker key="b" tone="amber" className="-rotate-6">no build step</Sticker>,
+    ],
+    scribble: "van gogh, quoted from his own letters",
+  },
+  {
+    name: "Light card",
+    href: "https://github.com/0xkhingx/light-card",
+    linkLabel: "code",
+    role: "UI component",
+    year: "2026",
+    stack: "react · tailwind",
+    icon: "/images/work/light-card/icon.svg",
+    blurb:
+      "A lighting-control card whose light follows the time of day, from a peach sunrise to a sleeping moon under stars. Drag the day, or poke the sun.",
+    demo: <LightCardEmbed />,
+    stickers: [
+      <Sticker key="a" tone="amber" className="rotate-6">runs on your clock</Sticker>,
+      <Sticker key="b" tone="lilac" className="-rotate-3">poke it</Sticker>,
+    ],
+    scribble: "it sleeps at night, like it should",
   },
 ];
 
@@ -143,9 +180,13 @@ export default function HomePage() {
 
               <figure className="mt-6">
                 <div className="relative">
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-xl ring-1 ring-white/10">
-                    <Image src={x.image.src} alt={x.image.alt} fill sizes="(max-width: 680px) 100vw, 640px" className="object-cover object-top" />
-                  </div>
+                  {x.demo ? (
+                    <div className="overflow-hidden rounded-xl ring-1 ring-white/10">{x.demo}</div>
+                  ) : x.image ? (
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-xl ring-1 ring-white/10">
+                      <Image src={x.image.src} alt={x.image.alt} fill sizes="(max-width: 680px) 100vw, 640px" className="object-cover object-top" />
+                    </div>
+                  ) : null}
                   <div className="pointer-events-none absolute -right-2 -top-3 sm:-right-4">{x.stickers[0]}</div>
                   <div className="pointer-events-none absolute -bottom-3 left-3 sm:-left-3">{x.stickers[1]}</div>
                 </div>
