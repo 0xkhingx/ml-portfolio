@@ -3,6 +3,7 @@ import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
 import { ProjectCard } from "@/components/work/project-card";
 import { SHOWCASE } from "@/data/showcase";
+import { SIDE_BUILDS } from "@/data/side-builds";
 import { WORK_ITEMS } from "@/data/work-index";
 
 export const metadata: Metadata = {
@@ -51,6 +52,23 @@ export default function WorkPage() {
           </ul>
         </Section>
       ) : null}
+
+      <Section title="Side builds">
+        <p className="-mt-2 mb-6 text-pretty text-ink">
+          Tools I made for my own use, and systems I built to learn how they work.
+        </p>
+        <ul className="space-y-5">
+          {SIDE_BUILDS.map((b) => (
+            <li key={b.name}>
+              <div className="flex items-baseline justify-between gap-4">
+                <TextLink href={b.href}>{b.name}</TextLink>
+                <span className="hidden font-mono text-[11px] text-ink sm:inline">{b.stack}</span>
+              </div>
+              <p className="mt-0.5 text-pretty text-ink">{b.line}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
     </>
   );
 }
