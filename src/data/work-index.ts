@@ -32,6 +32,8 @@ const META: Record<string, { categories: WorkCategory[]; year?: string }> = {
   moodmix: { categories: ["ml"], year: "2026" },
   "chew-copilot": { categories: ["experiments"] },
   matchday: { categories: ["ml", "web"], year: "2026" },
+  "9lawrag": { categories: ["ml"], year: "2026" },
+  "sentiment-lstm": { categories: ["ml", "experiments"] },
   "firstpass": { categories: ["experiments"], year: "2026" },
 };
 
@@ -48,9 +50,11 @@ const ORDER = [
   "matchday",
   "kynigma",
   "moodmix",
+  "9lawrag",
   "nigerian-lang-classifier",
   "chew-copilot",
   "mnist-nn-scratch",
+  "sentiment-lstm",
   "firstpass",
 ];
 
