@@ -178,9 +178,9 @@ export const PROJECTS: Project[] = [
     approach:
       "I built the forward pass, backpropagation, and stochastic gradient descent in NumPy, then controlled the seed, data split, and architecture so the comparison stayed fair.",
     outcome:
-      "The model converged close to the PyTorch baseline and turned shape bugs into a much sharper intuition for how training actually fails.",
+      "The NumPy network reached 89.7% test accuracy against 89.4% for the PyTorch version on the same split, and the shape bugs along the way built a much sharper intuition for how training actually fails.",
     stack: ["NumPy", "Python", "PyTorch", "MNIST"],
-    metrics: ["2-layer MLP", "trained on MNIST", "baseline parity with PyTorch"],
+    metrics: ["89.7% test accuracy (NumPy)", "89.4% PyTorch, same split", "784 → 128 → 10, 1,000 samples"],
     architecture: ["NumPy forward pass", "Hand-derived backprop", "SGD", "PyTorch baseline"],
     narrative: [
       {
@@ -278,18 +278,18 @@ export const PROJECTS: Project[] = [
     name: "MoodMix",
     href: "https://github.com/0xkhingx/Moodmix",
     description:
-      "Classifies music by your mood and pushes a matching playlist to your Spotify.",
+      "Reads your mood from your voice or a sentence, then builds a matching Spotify playlist.",
     tagline: "Tell it your mood. Wake up with the playlist.",
     year: "2026",
     role: "ML product · classification to integration",
     categories: ["Machine learning", "Product"],
     cover: "/images/work/moodmix/thumb-full.png",
     summary:
-      "A mood-to-music pipeline that turns a lightweight classifier into an immediate listening action: input to playlist with no dashboard dead end.",
+      "A mood-to-music pipeline with two models behind it: a CNN that hears emotion in your voice and a text model that reads it in a sentence. The result turns straight into a playlist, with no dashboard dead end.",
     challenge:
       "The useful part was not predicting mood in isolation, but turning that signal into something a person could actually use without extra friction. And mood is not ground truth: it is subjective and context-dependent, so a classifier trained on tidy labels inherits their tidiness and nothing more.",
     approach:
-      "I built the full loop: input to mood classifier to track selection to the Spotify API to a playlist in the user's library, and treated the playlist as inspired by the mood, never graded against it. Predictions are suggestions, not verdicts. Integration got the same care as inference: OAuth, token refresh, scope negotiation, rate limits, and error states for every one of them, plus graceful degradation so low-confidence predictions still produce a sensible playlist instead of an empty screen.",
+      "I built two classifiers. Speech: a CNN on log-mel windows, trained on CREMA-D and TESS and tested on 14 actors it never heard. Text: TF-IDF with logistic regression and a GoEmotions RoBERTa model (ONNX), combined by a learned stacker across seven moods. Then the full loop: input to mood classifier to track selection to the Spotify API to a playlist in the user's library, and treated the playlist as inspired by the mood, never graded against it. Predictions are suggestions, not verdicts. Integration got the same care as inference: OAuth, token refresh, scope negotiation, rate limits, and error states for every one of them, plus graceful degradation so low-confidence predictions still produce a sensible playlist instead of an empty screen.",
     outcome:
       "The project became a compact example of ML as product design: infer, decide, act. The ML portion of the codebase is smaller than the portion whose only job is surviving contact with someone else's API, and from the user's side, that integration work is the product while the model is a rumor inside it.",
     sections: [
@@ -306,9 +306,9 @@ export const PROJECTS: Project[] = [
         body: "The Spotify half of the codebase outweighs the model half: OAuth login, token refresh, scope negotiation, rate limits, and error states for each. Shipped ML products are mostly plumbing with a model inside: Moodmix is an honest, compact instance of that ratio.",
       },
     ],
-    stack: ["Spotify API", "Python", "classification", "recommendation"],
-    metrics: ["mood classification", "playlist automation", "end-to-end flow"],
-    architecture: ["Mood input", "Classifier", "Track selection", "Spotify API", "Playlist"],
+    stack: ["PyTorch", "ONNX", "scikit-learn", "FastAPI", "Spotify API"],
+    metrics: ["text: 85.3% accuracy, macro-F1 0.81", "speech on unseen actors: macro-F1 0.40 (was 0.14)", "7 moods, voice or text"],
+    architecture: ["Voice or text", "CNN / TF-IDF + RoBERTa stacker", "Mood", "Spotify API", "Playlist"],
     narrative: [
       {
         heading: "A prediction nobody can use is a demo",
@@ -317,6 +317,10 @@ export const PROJECTS: Project[] = [
       {
         heading: "The full loop, input to library",
         body: "Input to mood classifier to track selection to the Spotify API to a playlist in the user's library. Each stage degrades gracefully so a weak signal upstream never becomes a blank screen downstream: low-confidence outputs fall back to sensible defaults, converting model uncertainty from a bug into a personality trait.",
+      },
+      {
+        heading: "The 96% that wasn't",
+        body: "The first speech model scored 96%, on a random split of TESS: two speakers saying the same 200 words in train and test. On new voices it was near chance (macro-F1 0.14). Retrained on CREMA-D split by actor, it reaches 0.40 macro-F1 on 14 unseen actors. That is lower and honest: emotion from a stranger's voice is genuinely hard, which is why the text model and a \"Not quite right?\" correction exist.",
       },
       {
         heading: "Surviving contact with someone else's API",
@@ -477,6 +481,82 @@ export const PROJECTS: Project[] = [
       border: "rgba(99, 156, 255, 0.24)",
       chip: "rgba(99, 156, 255, 0.08)",
       mark: "#639cff",
+    },
+  },
+  {
+    slug: "9lawrag",
+    name: "9lawRAG",
+    href: "https://github.com/0xkhingx/9lawRAG",
+    description:
+      "Question answering over Nigerian law (the Constitution plus five acts) that answers only from the text and cites every section.",
+    tagline: "Ask the law a question in plain English or Pidgin, and get the section back.",
+    year: "2026",
+    role: "ML engineering · retrieval and evaluation",
+    categories: ["Machine learning", "NLP"],
+    summary:
+      "A retrieval-augmented Q&A tool over the 1999 Constitution, the Data Protection Act, the Labour Act, the Electoral Act 2026, CAMA 2020 and the 2022 amendments to CAMA. The evaluation set came before the system.",
+    challenge:
+      "People ask the law in their own words: \"can my oga sack me without notice?\", not \"termination of contract of employment\". Keyword search misses that gap, and a model that answers from memory invents sections that do not exist.",
+    approach:
+      "I parsed every act into sections with chapter, part and cross-references, then wrote 127 questions with hand-checked gold sections: direct, plain-language, Pidgin, multi-section and unanswerable. Every retriever was scored on the same dev split before choosing: BM25, three embedding models, hybrids, two rerankers and cross-reference expansion.",
+    outcome:
+      "The chosen pipeline (BM25 plus bge-base, fused, with cross-referenced sections pulled in) finds a correct section in the top 5 for 94% of answerable dev questions, against 67% for plain BM25. Both rerankers made it worse, so neither ships.",
+    stack: ["Python", "PyMuPDF", "sentence-transformers", "BM25", "FastAPI", "Next.js"],
+    metrics: ["hit@5 0.94 (BM25 alone: 0.67)", "127 hand-checked questions", "6 statutes, section-level citations"],
+    architecture: ["Statute PDFs", "Section parser", "BM25 + bge-base (RRF)", "Cross-ref expansion", "Cited answer"],
+    narrative: [
+      {
+        heading: "The test set came first",
+        body: "Before any retriever existed I wrote 127 questions with verified gold sections, split into dev and test, and froze the chosen configuration before touching the test split. Direct questions scored 1.00 everywhere because they echo the statute's wording, so the real comparison is the plain-English and Pidgin ones.",
+      },
+      {
+        heading: "What moved the number",
+        body: "Removing stopwords lifted BM25 from 0.67 to 0.75: first-person questions were matching the oath schedules (\"I, ..., do solemnly swear\"). Dense embeddings closed the vocabulary gap (\"lock me up\" vs detained, \"sack\" vs terminate) and took Pidgin from 0.57 to 0.86 or higher. Following section cross-references fixed amendment questions, such as CAMA s127 and the 2022 Act that rewrote it.",
+      },
+      {
+        heading: "What did not",
+        body: "Both cross-encoder rerankers lost a question net, mostly on Pidgin and acronyms: they pushed the Electoral Act's BVAS section out of the top 5 because the Act spells it out in full. They added latency for nothing, so the shipped pipeline has none.",
+      },
+    ],
+    reflection:
+      "Still open: the held-out test split, and hard cases no retriever gets yet, such as \"circumstances of his birth\" for a question about being born to unmarried parents.",
+    theme: {
+      glow: "rgba(46, 158, 107, 0.34)",
+      wash: "rgba(46, 158, 107, 0.12)",
+      border: "rgba(46, 158, 107, 0.22)",
+      chip: "rgba(46, 158, 107, 0.08)",
+      mark: "#2e9e6b",
+    },
+  },
+  {
+    slug: "sentiment-lstm",
+    name: "Sentiment LSTM",
+    href: "https://github.com/0xkhingx/sentiment-lstm",
+    description:
+      "A Bi-LSTM with attention for IMDB movie reviews, with heatmaps of the words that swayed each prediction.",
+    tagline: "A sentiment model that shows which words it listened to.",
+    year: "2025",
+    role: "Deep learning · NLP",
+    categories: ["Machine learning", "Experiments"],
+    summary:
+      "A two-layer bidirectional LSTM with additive attention, trained on IMDB reviews with learned or GloVe embeddings, and a Streamlit demo that colours each word by its attention weight.",
+    challenge:
+      "A sentiment score on its own says nothing about why. I wanted a model small enough to train on a CPU whose attention weights could be read word by word.",
+    approach:
+      "Vocabulary of 20k words, reviews cut to 250 tokens, a 2-layer Bi-LSTM (128 units, dropout 0.5) and Bahdanau attention with a masked softmax, so padding never takes weight. Embeddings are learned from scratch or loaded from GloVe.",
+    outcome:
+      "The verified CPU run (3,000 training reviews, 3 epochs) reaches 74.7% accuracy and 0.82 AUC on 1,000 test reviews. The full 25k run, where this architecture usually reaches the mid-80s, has not been run yet.",
+    stack: ["PyTorch", "GloVe", "Streamlit", "Python"],
+    metrics: ["74.7% accuracy, AUC 0.82 (3k-review run)", "2-layer Bi-LSTM + attention", "word-level attention heatmaps"],
+    architecture: ["IMDB reviews", "Tokenise (20k vocab)", "Embeddings", "Bi-LSTM + attention", "Sentiment + heatmap"],
+    reflection:
+      "Next: the full 25k training run, so the headline number is measured rather than expected.",
+    theme: {
+      glow: "rgba(222, 92, 120, 0.34)",
+      wash: "rgba(222, 92, 120, 0.12)",
+      border: "rgba(222, 92, 120, 0.22)",
+      chip: "rgba(222, 92, 120, 0.08)",
+      mark: "#de5c78",
     },
   },
   {
