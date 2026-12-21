@@ -26,16 +26,15 @@ const geistMono = Geist_Mono({
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-  "https://0xkhingx.vercel.app";
+  "https://0xkhingx.cv";
 
 const googleVerification =
   process.env.GOOGLE_SITE_VERIFICATION?.trim() || undefined;
 
 export const metadata: Metadata = {
-  // TODO: replace with custom domain when purchased, update NEXT_PUBLIC_SITE_URL too
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Dre (0xkhingx) · Software Engineer",
+    default: "Oluwadamilare “Dre” Ogundele · AI & Software Engineer, Lagos",
     template: "%s · 0xkhingx",
   },
   description:
@@ -64,8 +63,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    siteName: "Dre (0xkhingx) · Software Engineer",
-    title: "Dre (0xkhingx) · Software Engineer",
+    siteName: "Oluwadamilare “Dre” Ogundele · AI & Software Engineer, Lagos",
+    title: "Oluwadamilare “Dre” Ogundele · AI & Software Engineer, Lagos",
     description:
       "Dre, known online as 0xkhingx, is a software engineer building end-to-end products across web applications, machine learning and product engineering.",
     images: [
@@ -79,7 +78,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dre (0xkhingx) · Software Engineer",
+    title: "Oluwadamilare “Dre” Ogundele · AI & Software Engineer, Lagos",
     description:
       "Dre, known online as 0xkhingx, is a software engineer building end-to-end products across web applications, machine learning and product engineering.",
     creator: "@0xkhingx",
