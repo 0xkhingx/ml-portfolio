@@ -15,7 +15,7 @@ export function JsonLd({ data }: JsonLdProps) {
 export function getSiteUrl() {
   return (
     process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-    "https://0xkhingx.vercel.app"
+    "https://0xkhingx.cv"
   );
 }
 
@@ -30,7 +30,8 @@ export function personJsonLd(siteUrl: string) {
     name: "Oluwadamilare Ogundele",
     alternateName: ["Dre", "0xkhingx"],
     url: siteUrl,
-    jobTitle: "Software Engineer",
+    jobTitle: "AI & Software Engineer",
+    address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
     description:
       "Software engineer working across web applications, machine learning and product engineering.",
     sameAs: [
@@ -47,7 +48,7 @@ export function websiteJsonLd(siteUrl: string) {
     "@type": "WebSite",
     "@id": `${siteUrl}${WEBSITE_ID}`,
     url: siteUrl,
-    name: "Dre (0xkhingx) · Software Engineer",
+    name: "Oluwadamilare “Dre” Ogundele · AI & Software Engineer, Lagos",
     alternateName: "0xkhingx",
     author: {
       "@id": `${siteUrl}${PERSON_ID}`,

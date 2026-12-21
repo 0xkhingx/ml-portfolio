@@ -4,7 +4,7 @@ export const SOCIALS: NavLink[] = [
   { label: "github", href: "https://github.com/0xkhingx" },
   { label: "linkedin", href: "https://www.linkedin.com/in/0xkhingx" },
   { label: "x", href: "https://x.com/0xkhingx" },
-  { label: "website", href: "https://0xkhingx.vercel.app" },
+  { label: "website", href: "https://0xkhingx.cv" },
 ];
 
 export const EMAIL = "0xkhingx@gmail.com";
