@@ -211,56 +211,52 @@ export const PROJECTS: Project[] = [
     name: "Nigerian Language Classifier",
     href: "https://github.com/0xkhingx/nigerian-lang-classifier",
     description:
-      "Detects English, Yoruba, Igbo, Hausa, and Pidgin from text: 99.4% accuracy across 64k+ sentences.",
-    tagline: "Five Nigerian languages, told apart by character texture.",
-    year: "2025",
+      "Detects English, Yoruba, Igbo, Hausa and Pidgin: 97.1% on Wikipedia text it never saw, ahead of GlotLID, and 92.6% on Pidgin where GlotLID gets 80%.",
+    tagline: "Five Nigerian languages, tested where it never trained.",
+    year: "2026",
     role: "NLP · data to evaluation",
     categories: ["Machine learning", "NLP"],
     summary:
-      "A practical language classifier built for text that mainstream NLP tools routinely misread: character n-grams over five Nigerian languages, with an honest error table next to the headline number.",
+      "A language classifier for English, Yoruba, Igbo, Hausa and Pidgin, tested on news, Wikipedia and tweets it never trained on, and compared with GlotLID, an open model that covers 2,000+ languages.",
     challenge:
-      "Generic language detectors often misclassify Nigerian languages, so the goal was a focused classifier for English, Yoruba, Igbo, Hausa, and Pidgin that handled local data instead of pretending the problem was already solved. Real-world text made it harder: English drawn from books behaves differently than English drawn from social media, and Pidgin lives mostly in tweets.",
+      "The first version claimed 99.4%, but that came from a random split of one pool: Nigerian tweets plus English from Gutenberg books. A test like that cannot tell \"Yoruba vs English\" from \"tweet vs book\". On ordinary English tweets the same model scored 76.8%.",
     approach:
-      "I chose character-level features over word-level ones: character n-grams, two through five characters, TF-IDF weighted, feeding logistic regression. Yoruba and Igbo are morphologically rich, so character n-grams capture the texture of a language (its digraphs, diacritics, and borrowings) without tokenizers that assume spaces mean what they mean in English. The training set spans 64k+ sentences drawn from NaijaSenti tweets, JW300 parallel text, Wikipedia articles, and Gutenberg books.",
+      "I built test sets from sources the model never saw (MasakhaNEWS test articles, random Wikipedia intros in all five languages, English tweets), added stress tests for 1–5 word inputs and Yoruba/Igbo typed without tone marks, and ran GlotLID on all of them. v2 then trains on news and tweets (train splits only), on short snippets and on unmarked text, with character n-grams (1–4) feeding logistic regression. One configuration, chosen before scoring.",
     outcome:
-      "The final model reached 99.4% accuracy on the held-out test set, and I published the error table alongside it. Yoruba with diacritics classifies at ~97% confidence but drops toward 89% when users strip diacritics; Pidgin sits near 82% with the least training data; inputs under five words are unreliable; code-switched sentences, utterly normal in Lagos conversation, are not handled at all.",
+      "On Wikipedia, which no model trained on, v2 reaches 97.1% against GlotLID's 95.2%, and 92.6% Pidgin recall against 79.6%. GlotLID still wins on English tweets (100% vs 93.4%), and on one or two words from a new source the two are tied.",
     sections: [
       {
         label: "why character-level",
-        body: "Word-level features would have required per-language vocabulary decisions. Character n-grams treat all five languages uniformly and pick up the sub-word signals (morphology, digraphs, diacritics) that actually distinguish them.",
+        body: "Word-level features would have required per-language vocabulary decisions. Character n-grams treat all five languages uniformly and pick up the sub-word signals (morphology, digraphs, tone marks) that actually distinguish them.",
       },
       {
         label: "where it breaks",
-        body: "Stripped diacritics, short inputs, thin Pidgin data, and code-switching. Each failure mode is documented next to the headline number so the classifier earns trust for everything else it claims.",
+        body: "English tweets full of names and hashtags get called Pidgin, the hardest pair because Pidgin is English-based. One or two words are close to a coin toss. Code-switched sentences get one label.",
       },
       {
         label: "what's next",
-        body: "More Pidgin data, diacritic-robust training pairs, a FastAPI serving wrapper, and possibly a Hugging Face Space demo.",
+        body: "Hard negatives for English vs Pidgin on social media, labels for code-switched sentences, and a Hugging Face Space demo.",
       },
     ],
-    stack: ["Python", "scikit-learn", "NLP", "text classification"],
-    metrics: ["99.4% accuracy", "64k+ sentences", "5-language coverage"],
-    architecture: ["64k-sentence corpus", "Character n-grams", "TF-IDF", "Logistic regression", "Error table"],
+    stack: ["Python", "scikit-learn", "GlotLID", "MasakhaNEWS", "NaijaSenti"],
+    metrics: ["97.1% on unseen Wikipedia (GlotLID 95.2%)", "Pidgin recall 92.6% (GlotLID 79.6%)", "English tweets 93.4% (GlotLID 100%)"],
+    architecture: ["Tweets + news + books", "Character n-grams", "TF-IDF", "Logistic regression", "Out-of-domain eval vs GlotLID"],
     narrative: [
       {
-        heading: "The text mainstream tools misread",
-        body: "Generic language detectors often misclassify Nigerian languages, so the goal was a focused classifier for English, Yoruba, Igbo, Hausa, and Pidgin that handled local data instead of pretending the problem was already solved. Real-world text made it harder: English drawn from books behaves differently than English drawn from social media, and Pidgin lives mostly in tweets.",
+        heading: "The 99.4% that measured the wrong thing",
+        body: "The first model scored 99.4% on a random split of its own training pool. Every English sentence came from Gutenberg books and every other language from tweets, so the test could not separate language from style. Tested on English tweets, it got 76.8%.",
       },
       {
-        heading: "A corpus stitched from four worlds",
-        body: "The training set spans 64k+ sentences drawn from NaijaSenti tweets, JW300 parallel text, Wikipedia articles, and Gutenberg books, deliberately mixed registers so the model meets the language where people actually type it.",
+        heading: "Testing where it never trained",
+        body: "I built three outside test sets: MasakhaNEWS test articles, random Wikipedia intros in all five languages, and English tweets. Then stress tests: the first one to five words of each sentence, and Yoruba and Igbo with tone marks and under-dots removed. GlotLID, an open model covering 2,000+ languages, ran on every set as the bar to beat.",
       },
       {
-        heading: "Why character n-grams, not words",
-        body: "Word-level features would have required per-language vocabulary decisions. Character n-grams, two through five characters and TF-IDF weighted, treat all five languages uniformly and pick up the sub-word signals (morphology, digraphs, diacritics, borrowings) that actually distinguish Yoruba and Igbo without tokenizers that assume spaces mean what they mean in English.",
-      },
-      {
-        heading: "Publishing the error table next to the headline",
-        body: "The final model reached 99.4% accuracy on the held-out test set, and the failure modes are documented beside it. Yoruba with diacritics classifies near 97% confidence but drops toward 89% when users strip diacritics; Pidgin sits near 82% with the least training data; inputs under five words are unreliable; code-switched sentences, utterly normal in Lagos conversation, are not handled at all.",
+        heading: "v2, and an honest scoreboard",
+        body: "v2 adds news for all five languages and English tweets, trains on short snippets and unmarked Yoruba and Igbo, and widens the character features. On Wikipedia it reaches 97.1% to GlotLID's 95.2%, and Pidgin recall jumps from 80% to 92.6% (GlotLID: 79.6%). GlotLID still wins on English tweets, 100% to 93.4%, and on one or two words from a new source the two are tied.",
       },
     ],
     reflection:
-      "The headline number was the least interesting part; the error table taught me more about the languages than the training did. Next: more Pidgin data, diacritic-robust training pairs, a FastAPI serving wrapper, and possibly a Hugging Face Space demo.",
+      "The new scoreboard has a column where I lose, and it is more convincing for it. Pidgin is where a local model beats a 2,000-language one; English vs Pidgin on social media is the next problem.",
     relatedPost: {
       title: "classifying nigerian languages",
       href: "/writing/classifying-nigerian-languages",
