@@ -496,9 +496,9 @@ export const PROJECTS: Project[] = [
     approach:
       "I parsed every act into sections with chapter, part and cross-references, then wrote 127 questions with hand-checked gold sections: direct, plain-language, Pidgin, multi-section and unanswerable. Every retriever was scored on the same dev split before choosing: BM25, three embedding models, hybrids, two rerankers and cross-reference expansion.",
     outcome:
-      "The chosen pipeline (BM25 plus bge-base, fused, with cross-referenced sections pulled in) finds a correct section in the top 5 for 94% of answerable dev questions, against 67% for plain BM25. Both rerankers made it worse, so neither ships.",
+      "Scored once on the held-out test split, the chosen pipeline (BM25 plus bge-base, fused, with cross-referenced sections pulled in) finds a correct section in the top 5 for 80% of answerable questions, against 65% for plain BM25. On dev it had scored 94%: the drop is the honest number, and Pidgin (57%) is where it falls short.",
     stack: ["Python", "PyMuPDF", "sentence-transformers", "BM25", "FastAPI", "Next.js"],
-    metrics: ["hit@5 0.94 (BM25 alone: 0.67)", "127 hand-checked questions", "6 statutes, section-level citations"],
+    metrics: ["test hit@5 0.80 (BM25 alone: 0.65)", "127 hand-checked questions", "6 statutes, section-level citations"],
     architecture: ["Statute PDFs", "Section parser", "BM25 + bge-base (RRF)", "Cross-ref expansion", "Cited answer"],
     narrative: [
       {
@@ -513,9 +513,13 @@ export const PROJECTS: Project[] = [
         heading: "What did not",
         body: "Both cross-encoder rerankers lost a question net, mostly on Pidgin and acronyms: they pushed the Electoral Act's BVAS section out of the top 5 because the Act spells it out in full. They added latency for nothing, so the shipped pipeline has none.",
       },
+      {
+        heading: "The test split, run once",
+        body: "With the configuration frozen, the test split ran once: 80% hit@5 against 94% on dev, still 15 points above keyword search. Plain-language questions held up (71%); Pidgin fell to 57%, missing questions like \"I fit tell company make dem delete my information?\". I published the drop rather than tune it away, since tuning on test would make the number meaningless.",
+      },
     ],
     reflection:
-      "Still open: the held-out test split, and hard cases no retriever gets yet, such as \"circumstances of his birth\" for a question about being born to unmarried parents.",
+      "Dev said 94%, test said 80%: 36 dev questions and eleven configurations to choose from were enough to flatter the winner. The next problem is Pidgin, which dev made look solved, and it needs a fresh question set to measure any fix.",
     theme: {
       glow: "rgba(46, 158, 107, 0.34)",
       wash: "rgba(46, 158, 107, 0.12)",
