@@ -3,8 +3,9 @@ import { LagosTime } from "@/components/lab/lagos-time";
 import { LinkIcon, TextLink, type LinkIconName } from "@/components/ui/text-link";
 import { EMAIL, SOCIALS } from "@/data/socials";
 
+const BRAND_ICONS: string[] = ["github", "linkedin", "x"];
 const FOOTER_SOCIALS = SOCIALS.filter((link) =>
-  ["github", "linkedin", "x"].includes(link.label),
+  [...BRAND_ICONS, "contra"].includes(link.label),
 );
 
 export function SiteFooter() {
@@ -18,7 +19,7 @@ export function SiteFooter() {
           <LinkIcon name="calendar" />
         </BookCallTrigger>
         {FOOTER_SOCIALS.map((link) => (
-          <TextLink key={link.label} href={link.href} icon={link.label as LinkIconName}>
+          <TextLink key={link.label} href={link.href} icon={BRAND_ICONS.includes(link.label) ? (link.label as LinkIconName) : undefined}>
             {link.label}
           </TextLink>
         ))}
