@@ -348,11 +348,11 @@ export const PROJECTS: Project[] = [
     role: "AI product · multilingual UX",
     categories: ["AI", "Experiments"],
     summary:
-      "A multilingual triage assistant designed for Nigerian community health extension workers: structured guidance across language and context barriers, built for low-friction, high-stakes frontline use.",
+      "A multilingual triage assistant for Nigerian community health extension workers assessing children aged 2 months to 5 years. It retrieves the relevant WHO IMCI and Nigerian primary-care protocol sections and gives structured guidance across language barriers, built for low-friction, high-stakes frontline use.",
     challenge:
       "Community health extension workers operate where the stakes are highest and the tooling is thinnest: brief consultations, mixed-literacy settings, and patients who may not share a language with the protocol documents. A generic chatbot demo fails here on three fronts at once: it assumes stable connectivity and long attention, it speaks one language confidently, and it optimizes for conversation rather than for a correct next action.",
     approach:
-      "I shaped the assistant around triage support and multilingual communication so it could fit into low-friction, high-stakes use. That meant structuring interactions as guided steps with clear decision points instead of open chat, keeping language switching a first-class path rather than a fallback, and designing every response to end in an actionable recommendation (refer, monitor, or reassure) with the reasoning visible enough to trust and short enough to read between patients.",
+      "I shaped the assistant around triage support and multilingual communication so it could fit into low-friction, high-stakes use. That meant structuring interactions as guided steps with clear decision points instead of open chat, keeping language switching a first-class path rather than a fallback, and designing every response to end in an actionable recommendation (refer now, monitor, or home care) with the reasoning visible enough to trust and short enough to read between patients.",
     outcome:
       "The result is a focused concept for operational AI in public health rather than a generic chatbot demo: a working sketch of how language models can serve frontline workflows when the interface respects time pressure, language reality, and the need for auditable guidance.",
     sections: [
@@ -383,7 +383,7 @@ export const PROJECTS: Project[] = [
       },
       {
         heading: "Five languages as a primary path",
-        body: "Nigerian frontline care crosses English, Yoruba, Igbo, Hausa, and Pidgin within a single clinic day. Language support is designed as a primary path with consistent clinical meaning across switches, and every response ends in an actionable recommendation (refer, monitor, or reassure) with reasoning visible enough to trust and short enough to read between patients.",
+        body: "Nigerian frontline care crosses English, Yoruba, Igbo, Hausa, and Pidgin within a single clinic day. Language support is designed as a primary path with consistent clinical meaning across switches, and every response ends in an actionable recommendation (refer now, monitor, or home care) with reasoning visible enough to trust and short enough to read between patients.",
       },
     ],
     reflection:
@@ -402,7 +402,7 @@ export const PROJECTS: Project[] = [
     href: "https://github.com/0xkhingx/football-prediction",
     liveUrl: "https://matchdayfate.vercel.app/",
     description:
-      "Fair-play football predictor for Europe's top five leagues: tuned XGBoost on 23 pre-match signals, benchmarked against bookmaker odds, shipped as a live product.",
+      "Fair-play football predictor for Europe's top five leagues: XGBoost and logistic regression on 23 pre-match signals, benchmarked against bookmaker odds, shipped as a live product.",
     tagline: "Football predictions built without using bookmaker odds.",
     year: "2026",
     role: "ML engineering · product",
@@ -435,9 +435,9 @@ export const PROJECTS: Project[] = [
     challenge:
       "Most football models either leak odds into the features or hide behind accuracy. I wanted a model that could survive an honest comparison to the bookmaker, trained only on what is known before kickoff, evaluated on log-loss, and clear about where it still loses.",
     approach:
-      "I built a 23-feature fair-play pipeline: Elo plus margin Elo, 5/10-match rolling form, head-to-head, rest days, and goals/shots/corners averages, with leakage checks and pinned train/val/test windows. A tuned XGBoost multiclass model beat a logistic-regression baseline and the training-prior naive, then shipped behind a FastAPI backend (predict, fixtures, evaluate, simulation) with a Next.js frontend: weekly fixtures, name-your-tie predictor, a 2,000-season Monte Carlo title simulator, Dixon-Coles scorelines stamped conditional on XGB, and a model page that publishes log-loss instead of hiding it.",
+      "I built a 23-feature fair-play pipeline: Elo plus margin Elo, 5/10-match rolling form, head-to-head, rest days, and goals/shots/corners averages, with leakage checks and pinned train/val/test windows. Tuned XGBoost and a logistic-regression baseline finished within 0.001 log-loss of each other, so the served model blends the two with one temperature parameter, shipped behind a FastAPI backend (predict, fixtures, evaluate, simulation) with a Next.js frontend: weekly fixtures, name-your-tie predictor, a 2,000-season Monte Carlo title simulator, Dixon-Coles scorelines stamped conditional on XGB, and a model page that publishes log-loss instead of hiding it.",
     outcome:
-      "Locked 2024/25 test (1,752 matches): naive 1.077 → XGB 0.985 vs B365 bookmaker 0.965. Live 2026/27-partial test (146 matches): 0.989 log-loss at 50.7% accuracy. Train/serve parity is enforced by a point-in-time test, 51 pytest gates guard regressions, and the full loop (refresh, retrain, reload, simulate) runs from a Makefile in production on Pxxl + Vercel.",
+      "Locked 2024/25 test (1,752 matches): naive 1.077 → XGB 0.985 vs B365 bookmaker 0.965. Live 2026/27-partial test (297 matches): the served blend scores 0.960 log-loss at 53.5% accuracy, level with Bet365 (0.970) within noise. Train/serve parity is enforced by a point-in-time test, a pytest suite guards regressions, and the full loop (refresh, retrain, reload, simulate) runs from a Makefile in production on Pxxl + Vercel.",
     sections: [
       {
         label: "trade-offs",
@@ -457,16 +457,16 @@ export const PROJECTS: Project[] = [
         body: "A 23-feature fair-play pipeline: Elo plus margin Elo, 5/10-match rolling form, head-to-head, rest days, and goals/shots/corners averages, with leakage checks and pinned train/val/test windows so no future information ever contaminates a pre-match prediction.",
       },
       {
-        heading: "Why XGBoost, and what it beat",
-        body: "A tuned XGBoost multiclass model beat both a logistic-regression baseline and the training-prior naive. The choice was empirical rather than fashionable: gradient boosting captured the non-linear interactions between form, strength, and rest that linear models flattened, verified on a locked 2024/25 test of 1,752 matches, not on validation peeking.",
+        heading: "Why the simple model stayed",
+        body: "Both models beat the training-prior naive by a wide margin, but on the locked 2024/25 test of 1,752 matches tuned XGBoost (0.9853) edged plain logistic regression (0.9863) by just 0.001 log-loss. Most of the gain came from the features, not the model. So the served model blends the two with one temperature parameter, a choice that passed the ship rule in all six seasons it was checked on.",
       },
       {
         heading: "Evaluating against bookmaker probabilities",
-        body: "Locked 2024/25 test: naive 1.077 vs XGB 0.985 vs B365 bookmaker 0.965. Live 2026/27-partial test (146 matches): 0.989 log-loss at 50.7% accuracy. The model still loses to the bookmaker, published, not hidden. Taking no odds as input is a deliberate handicap: it keeps the comparison honest but concedes the single strongest pre-match signal that exists.",
+        body: "Locked 2024/25 test: naive 1.077 vs XGB 0.985 vs B365 bookmaker 0.965. Live 2026/27-partial test (297 matches): the served blend scores 0.960 against Bet365's 0.970, a gap the bootstrap confidence interval calls noise. Over a full season the model still loses to the bookmaker, published, not hidden. Taking no odds as input is a deliberate handicap: it keeps the comparison honest but concedes the single strongest pre-match signal that exists.",
       },
       {
         heading: "Serving predictions with FastAPI and Next.js",
-        body: "Shipped behind a FastAPI backend (predict, fixtures, evaluate, simulation) with a Next.js frontend: weekly fixtures, name-your-tie predictor, a 2,000-season Monte Carlo title simulator, Dixon-Coles scorelines stamped conditional on XGB, and a model page that publishes log-loss instead of hiding it. Train/serve parity is enforced by a point-in-time test, 51 pytest gates guard regressions, and the full loop (refresh, retrain, reload, simulate) runs from a Makefile in production.",
+        body: "Shipped behind a FastAPI backend (predict, fixtures, evaluate, simulation) with a Next.js frontend: weekly fixtures, name-your-tie predictor, a 2,000-season Monte Carlo title simulator, Dixon-Coles scorelines stamped conditional on XGB, and a model page that publishes log-loss instead of hiding it. Train/serve parity is enforced by a point-in-time test, a pytest suite guards regressions, and the full loop (refresh, retrain, reload, simulate) runs from a Makefile in production.",
       },
     ],
     reflection:
@@ -583,17 +583,17 @@ export const PROJECTS: Project[] = [
       },
     ],
     summary:
-      "A working GitHub App prototype where opening a pull request gets an automatic summary comment within seconds: signed webhooks, an idempotent Postgres job queue, and a worker that claims jobs with FOR UPDATE SKIP LOCKED. Deterministic first, no LLM spend: the intelligence layer has a reserved home in core/llm but v1 proves every integration point with plain diff summaries.",
+      "A working GitHub App prototype where opening a pull request gets an automatic summary comment within seconds: signed webhooks, an idempotent Postgres job queue, and a worker that claims jobs with FOR UPDATE SKIP LOCKED. Deterministic first: plain diff summaries proved every integration point before any model was allowed in. The LLM review came after, as bring-your-own-key, behind spend caps, redaction and an eval harness.",
     challenge:
       "Waiting on first review is dead time: a developer opens a pull request and then waits while obvious context (what changed, how big, which commit) sits one API call away. Most review bots reach for the model first and treat delivery as plumbing; I wanted the boring parts proven before any intelligence was allowed in, because a bot that drops, duplicates, or misfires comments is worse than no bot at all.",
     approach:
-      "I sequenced the build so each integration point earns trust before the next is added. Milestones 1–2 stand up the proven loop: HMAC-signed webhook verification, idempotent event storage keyed on delivery ID so GitHub redeliveries are absorbed, a Postgres jobs table claimed with FOR UPDATE SKIP LOCKED and exponential backoff, and a worker that mints a short-lived installation token from the App JWT to post on the PR. Milestone 3 fetches the diff through the Files API and posts a deterministic summary: per-file additions and removals plus the short hash, truncated gracefully on large PRs. Milestone 7 hardens the queue the way production demands: payload validation, retry jitter, a reaper for jobs stuck running after a crash, supersede-cancel on new synchronizations, and editing the bot's comment in place instead of stacking duplicates. Static analyzers, the LLM pass, inline line-mapping, and the dashboard stay explicitly deferred to later milestones behind their reserved seams.",
+      "I sequenced the build so each integration point earns trust before the next is added. Milestones 1–2 stand up the proven loop: HMAC-signed webhook verification, idempotent event storage keyed on delivery ID so GitHub redeliveries are absorbed, a Postgres jobs table claimed with FOR UPDATE SKIP LOCKED and exponential backoff, and a worker that mints a short-lived installation token from the App JWT to post on the PR. Milestone 3 fetches the diff through the Files API and posts a deterministic summary: per-file additions and removals plus the short hash, truncated gracefully on large PRs. Milestone 7 hardens the queue the way production demands: payload validation, retry jitter, a reaper for jobs stuck running after a crash, supersede-cancel on new synchronizations, and editing the bot's comment in place instead of stacking duplicates. Milestone 5 then adds the LLM review as bring-your-own-key: per-install and global spend caps, secret redaction before anything leaves the worker, injection-safe prompts, and an 11-case eval harness. Static analyzers, inline line-mapping and the dashboard stay deferred.",
     outcome:
-      "The loop works end to end on a local Docker Compose stack (webhook in, summary comment on the PR within seconds) guarded by 16 pytest gates covering signatures, diff rendering, and queue hardening with mocked GitHub calls. The repo carries its own memory: a PROJECT.md that scopes v1 as deterministic-only under a free-only constraint, ADRs for the stack choices, and a risk ledger that names the known weak spots (init-only schema mounts, uncached per-job tokens) instead of letting them hide.",
+      "Every stage works in code and is covered by 29 pytest tests with mocked GitHub calls: signatures, diff rendering, queue hardening, comment editing and the LLM guards. It has not yet run live against a real GitHub App; that check is next. The repo carries its own memory: a PROJECT.md that scopes v1 under a free-only constraint, ADRs for the stack choices, and a risk ledger that names the known weak spots (such as init-only schema mounts) instead of letting them hide.",
     sections: [
       {
         label: "deterministic first",
-        body: "No network calls in v1 except to the GitHub API, no paid services, no model spend. The LLM review lives behind a reserved core/llm seam for milestone 5, gated on an explicit provider and budget decision: the bot is useful the day the loop works, not the day the model arrives.",
+        body: "With no key configured, nothing leaves the worker except calls to the GitHub API, and nothing costs money. The LLM review is opt-in, bring-your-own-key, and capped per install: the bot is useful the day the loop works, not the day the model arrives.",
       },
       {
         label: "queue honesty",
@@ -601,7 +601,7 @@ export const PROJECTS: Project[] = [
       },
     ],
     stack: ["Python", "FastAPI", "Postgres 16", "Docker Compose", "GitHub Apps", "pytest"],
-    metrics: ["PR comment in seconds", "16 pytest gates", "idempotent webhook queue"],
+    metrics: ["29 pytest tests", "idempotent webhook queue", "opt-in LLM review behind an eval harness"],
     architecture: ["Signed GitHub webhook", "Idempotent event store", "Postgres job queue", "SKIP LOCKED worker", "Diff summary comment"],
     narrative: [
       {
@@ -613,12 +613,12 @@ export const PROJECTS: Project[] = [
         body: "Postgres is the queue because Postgres is already there: webhook_events plus a jobs table, idempotent on delivery ID so GitHub redeliveries are absorbed, claimed with FOR UPDATE SKIP LOCKED and exponential backoff. The milestone 7 hardening pass treats duplicate and stale comments as the product defect they are: payload validation, retry jitter, a reaper for jobs stuck running after a crash, supersede-cancel on new pushes, and editing the bot's comment in place instead of stacking duplicates.",
       },
       {
-        heading: "A deterministic v1 with the model seams reserved",
-        body: "Milestone 3 fetches the diff through the Files API and posts a deterministic summary: per-file additions and removals plus the short hash, truncated gracefully on large PRs. Static analyzers, the LLM pass behind core/llm, inline line-mapping, and the dashboard stay explicitly deferred with reserved seams, gated on real decisions: analyzer set, provider and budget, hosting. Useful the day the loop works, not the day the model arrives.",
+        heading: "Deterministic first, then the model",
+        body: "Milestone 3 fetches the diff through the Files API and posts a deterministic summary: per-file additions and removals plus the short hash, truncated gracefully on large PRs. Only then did milestone 5 add the model: bring-your-own-key review with spend caps, redaction and injection-safe prompts, measured against an 11-case eval harness before any real PR sees it. Static analyzers, inline line-mapping and the dashboard stay deferred. Useful the day the loop works, not the day the model arrives.",
       },
     ],
     reflection:
-      "Integration-first sequencing was the whole bet: a review bot that drops or duplicates comments is worse than none, so reliability came before intelligence. Next is milestone 4's static analyzers, then the milestone 5 model pass: but only after the provider and budget decision the free-only constraint demands.",
+      "Integration-first sequencing was the whole bet: a review bot that drops or duplicates comments is worse than none, so reliability came before intelligence. Next is the live check against a real GitHub App, then growing the eval set from real pull requests so the model choice rests on evidence.",
     theme: {
       glow: "rgba(167, 139, 250, 0.34)",
       wash: "rgba(167, 139, 250, 0.12)",
