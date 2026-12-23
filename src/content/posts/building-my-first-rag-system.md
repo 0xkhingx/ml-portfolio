@@ -8,7 +8,7 @@ description: "A design-thinking walkthrough of a from-scratch Retrieval-Augmente
 
 ## Why I'm building this
 
-Large language models have a well-known weakness: ask them about data they've never seen, such as a company handbook, a private PDF or this morning's news, and they will often produce a confident, plausible and wrong answer. This is hallucination, and it is the main thing standing between a impressive demo and a tool I would trust.
+Large language models have a well-known weakness: ask them about data they've never seen, such as a company handbook, a private PDF or this morning's news, and they will often produce a confident, plausible and wrong answer. This is hallucination, and it is the main thing standing between an impressive demo and a tool I would trust.
 
 Retrieval-Augmented Generation (RAG) attacks the problem from a different angle. Instead of making the model bigger or retraining it, I change the *task*: rather than asking the model to answer from memory, I hand it the relevant pages and ask it to answer from those. It turns a closed-book exam into an open-book one.
 
@@ -132,3 +132,5 @@ Once the basic version behaves the way I understand it, the natural improvements
 What appeals to me about RAG is how much of its value comes from structure rather than scale. No part of it is individually complicated: split, embed, store, search, prompt. The skill is in understanding how the pieces interact and where each can fail. If I can look at a wrong answer and say *which stage caused it*, I'll have learned the real lesson, and that's what I want this project to demonstrate.
 
 *Based on a public tutorial on building a RAG system from scratch with Python. The structure, analysis and commentary here are my own.*
+
+*Postscript: items 4 and 5 became [9lawRAG](/work/9lawrag), a RAG system over Nigerian legislation with 127 hand-checked questions. Its held-out test score came in well below its dev score, which is exactly what a larger question set is for.*

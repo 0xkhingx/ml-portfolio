@@ -60,7 +60,7 @@ What changed in 28 years wasn't the idea. It was the data, the compute, and the 
 
 ALVINN isn't remembered for predicting the future. Plenty of 1988 papers did that confidently and we never reread them. It's remembered for being exact about the present. So I reread my own READMEs.
 
-The [language classifier](/work/nigerian-lang-classifier) says it's unreliable under five words and can't handle code-switching. Matchday says, in a table, that it still loses to the bookmaker over a full season. Those lines used to feel like confessions. After ALVINN, they read like the most useful thing I've written, because they're the only parts that tell me, or anyone, what to build next.
+The [language classifier](/work/nigerian-lang-classifier) says it's close to a coin toss on one or two words, can't handle code-switching, and still loses to an off-the-shelf model on English tweets. Matchday says, in a table, that it still loses to the bookmaker over a full season. Those lines used to feel like confessions. After ALVINN, they read like the most useful thing I've written, because they're the only parts that tell me, or anyone, what to build next.
 
 What I'm keeping from this:
 
