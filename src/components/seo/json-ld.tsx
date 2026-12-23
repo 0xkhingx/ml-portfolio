@@ -38,6 +38,7 @@ export function personJsonLd(siteUrl: string) {
       "https://github.com/0xkhingx",
       "https://www.linkedin.com/in/0xkhingx",
       "https://x.com/0xkhingx",
+      "https://contra.com/oluwadamilare_ogundele_mw_vcp2k7",
     ],
   };
 }

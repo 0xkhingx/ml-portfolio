@@ -199,7 +199,8 @@ export default function HomePage() {
           through to the interface people use, and I like proving the model
           honest before I make it pretty. Right now I do bioinformatics and ML
           research at <span className="text-foreground">Obafemi Awolowo University</span>,
-          and take on freelance work.
+          and take on{" "}
+          <TextLink href={social("contra")}>freelance work</TextLink>.
         </p>
         <p>
           I&rsquo;m on <TextLink href={social("github")} icon="github">GitHub</TextLink>,{" "}
