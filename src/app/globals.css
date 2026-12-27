@@ -132,6 +132,37 @@ body::before {
   background: var(--foreground);
 }
 
+/* ---------- Featured work drifting across the page ---------- */
+.marquee {
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+/* The track holds three identical sets, so moving by one set loops without a jump. */
+.marquee-track {
+  animation: marquee 45s linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(calc(-100% / 3));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+}
+
 /* ---------- Text links: underline + a small glyph that fades in on hover ---------- */
 .text-link {
   position: relative;

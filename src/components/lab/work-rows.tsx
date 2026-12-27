@@ -2,28 +2,33 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { HandNote } from "@/components/lab/hand-note";
 import { TextLink } from "@/components/ui/text-link";
+
+export interface WorkLink {
+  label: string;
+  href: string;
+}
 
 export interface WorkRow {
   slug: string;
   name: string;
+  /** What it does, in a few words. Shown while the row is closed. */
+  what: string;
   role: string;
   year?: string;
   line: string;
-  href: string;
-  linkLabel: string;
-  icon?: string;
+  links: WorkLink[];
   image?: { src: string; alt: string };
+  /** Stands in for the thumbnail when there is no screenshot. */
+  icon?: string;
+  /** The live thing itself, shown instead of a screenshot. */
+  demo?: ReactNode;
   status: keyof typeof STATUS;
 }
 
-const STATUS = {
-  live: { label: "live", dot: "bg-mint shadow-[0_0_8px] shadow-mint/60" },
-  building: { label: "in progress", dot: "bg-amber" },
-  code: { label: "code and write-up", dot: "bg-slate" },
-};
+const STATUS = { live: "live", building: "in progress", code: "code and write-up" };
 
 /** Compact rows that unfold into a line, a screen and a link. */
 export function WorkRows({ rows }: { rows: WorkRow[] }) {
@@ -47,20 +52,19 @@ export function WorkRows({ rows }: { rows: WorkRow[] }) {
                 onClick={() => setOpen(isOpen ? null : row.slug)}
                 className="group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors duration-200 hover:bg-lilac/50 focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
               >
-                <span className="grid h-6 w-6 shrink-0 place-items-center overflow-hidden rounded-md bg-lilac ring-1 ring-white/10">
-                  {row.icon ? (
+                <span className="relative grid h-8 w-12 shrink-0 place-items-center overflow-hidden rounded-md bg-lilac ring-1 ring-white/10">
+                  {row.image ? (
+                    <Image src={row.image.src} alt="" fill sizes="48px" className="object-cover object-top" />
+                  ) : row.icon ? (
                     // eslint-disable-next-line @next/next/no-img-element -- tiny local icon, no optimisation needed
-                    <img src={row.icon} alt="" className="h-4 w-4 object-contain" />
+                    <img src={row.icon} alt="" className="h-5 w-5 object-contain" />
                   ) : (
                     <span className="font-mono text-[11px] text-accent">{row.name[0]}</span>
                   )}
                 </span>
-                <span className="shrink-0 font-medium text-foreground">{row.name}</span>
-                <span className="hidden min-w-0 truncate text-ink sm:block">{row.role}</span>
-                <span className="ml-auto flex shrink-0 items-center gap-2 font-mono text-[12px] text-ink tabular-nums">
-                  {row.year}
-                  <span className={`h-1.5 w-1.5 rounded-full ${STATUS[row.status].dot}`} title={STATUS[row.status].label} />
-                  <span className="sr-only">{STATUS[row.status].label}</span>
+                <span className="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <span className="font-medium text-foreground sm:shrink-0">{row.name}</span>
+                  <span className="min-w-0 text-[14px] leading-snug text-ink sm:truncate">{row.what}</span>
                 </span>
                 <span
                   aria-hidden
@@ -81,16 +85,20 @@ export function WorkRows({ rows }: { rows: WorkRow[] }) {
                     className="overflow-hidden"
                   >
                     <div className="px-3 pb-4 pt-1">
-                      <p className="text-pretty text-ink sm:hidden">{row.role}</p>
-                      <p className="text-pretty text-ink">{row.line}</p>
-                      {row.image ? (
+                      <p className="font-mono text-[12px] text-ink">{[row.role, row.year, STATUS[row.status]].filter(Boolean).join(" · ")}</p>
+                      <p className="mt-2 text-pretty text-ink">{row.line}</p>
+                      {row.demo ? (
+                        <div className="mx-auto mt-4 aspect-[4/5] max-w-[320px] overflow-hidden rounded-lg ring-1 ring-white/10">{row.demo}</div>
+                      ) : row.image ? (
                         <div className="relative mt-4 aspect-[16/10] overflow-hidden rounded-lg ring-1 ring-white/10">
                           <Image src={row.image.src} alt={row.image.alt} fill sizes="(max-width: 680px) 100vw, 620px" className="object-cover object-top" />
                         </div>
                       ) : null}
-                      <TextLink href={row.href} className="mt-4 inline-block text-[14px]">
-                        {row.linkLabel}
-                      </TextLink>
+                      <div className="mt-4 flex gap-6">
+                        {row.links.map((link) => (
+                          <TextLink key={link.href} href={link.href} className="text-[14px]">{link.label}</TextLink>
+                        ))}
+                      </div>
                     </div>
                   </motion.div>
                 ) : null}

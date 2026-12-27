@@ -96,7 +96,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geist.variable} ${geistMono.variable} ${kalam.variable} h-full antialiased`}
     >
-      <body className="font-sans">
+      <body className="overflow-x-clip font-sans">
         <JsonLd data={[websiteJsonLd(siteUrl), personJsonLd(siteUrl)]} />
         <ThemeProvider>
           <div className="mx-auto flex min-h-svh w-full max-w-[640px] flex-col px-5 pb-16 pt-12 text-[15px] leading-relaxed sm:pt-20 sm:text-base">
