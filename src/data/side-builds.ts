@@ -7,12 +7,6 @@ export const SIDE_BUILDS: { name: string; href: string; line: string; stack: str
     stack: "node · github actions · claude",
   },
   {
-    name: "Wavefree",
-    href: "https://github.com/0xkhingx/Wavefree",
-    line: "A debt payoff companion: track balances, log income, and get a suggested split for each paycheck.",
-    stack: "expo · supabase · claude",
-  },
-  {
     name: "Overdrive",
     href: "https://github.com/0xkhingx/overdrive",
     line: "A self-hosted daily quiz and reading list for software and ML, scheduled with SM-2 spaced repetition. No accounts.",
