@@ -18,11 +18,12 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
-      {
-        source: "/work/ai-code-reviewer",
-        destination: "/work/firstpass",
-        permanent: true,
-      },
+      // Unfinished projects, taken down for now; temporary so the pages can come back.
+      ...["ai-code-reviewer", "firstpass", "chew-copilot"].map((slug) => ({
+        source: `/work/${slug}`,
+        destination: "/work",
+        permanent: false,
+      })),
     ];
   },
   async headers() {

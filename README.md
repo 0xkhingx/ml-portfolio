@@ -22,7 +22,6 @@ Featured builds (sourced from [`src/data/projects.ts`](src/data/projects.ts)):
 - **[nigerian-lang-classifier](https://github.com/0xkhingx/nigerian-lang-classifier)** — 5-language Nigerian text classifier, 99.4% accuracy on 64k+ sentences
 - **[mnist-nn-scratch](https://github.com/0xkhingx/mnist-nn-scratch)** — 2-layer neural net from scratch in NumPy, benchmarked against PyTorch
 - **[Moodmix](https://github.com/0xkhingx/Moodmix)** — mood-to-Spotify playlist pipeline (Electric Sheep Africa capstone)
-- **[CHEW Copilot](https://github.com/0xkhingx/Chew-copilot)** — multilingual AI triage assistant concept for community health workers
 
 ## Tech stack
 

@@ -38,7 +38,6 @@ const ROW_ITEMS: [slug: string, what: string][] = [
   ["kynigma", "the site for a two-person studio"],
   ["art-museum", "a gallery room in your browser"],
   ["attune", "ear training, a few minutes a day"],
-  ["firstpass", "a first review on pull requests"],
   ["mnist-nn-scratch", "reads handwritten digits in plain NumPy"],
 ];
 

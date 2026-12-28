@@ -19,12 +19,6 @@ export const SIDE_BUILDS: { name: string; href: string; line: string; stack: str
     stack: "canvas · indexeddb",
   },
   {
-    name: "Switchyard",
-    href: "https://github.com/0xkhingx/switchyard",
-    line: "A feature flag platform where one Rust evaluator runs on the server and, as WebAssembly, in the client, so both always agree.",
-    stack: "rust · wasm",
-  },
-  {
     name: "Review Intelligence",
     href: "https://github.com/0xkhingx/review-analytics",
     line: "Upload customer reviews, then classify sentiment and topics in a background queue and explore the trends.",
