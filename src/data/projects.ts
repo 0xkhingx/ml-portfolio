@@ -273,6 +273,7 @@ export const PROJECTS: Project[] = [
     slug: "moodmix",
     name: "MoodMix",
     href: "https://github.com/0xkhingx/Moodmix",
+    liveUrl: "https://themoodmix.vercel.app",
     description:
       "Reads your mood from your voice or a sentence, then builds a matching Spotify playlist.",
     tagline: "Tell it your mood. Wake up with the playlist.",

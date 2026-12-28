@@ -33,6 +33,7 @@ const FEATURE_SHOT: Record<string, number> = { "solar-system": 2 };
 
 /** The rest of the work, as rows that unfold: slug, then what it does in a few words. */
 const ROW_ITEMS: [slug: string, what: string][] = [
+  ["yggdrasil", "grows any topic into a tree of lessons"],
   ["nigerian-lang-classifier", "spots Yoruba, Igbo, Hausa or Pidgin"],
   ["kynigma", "the site for a two-person studio"],
   ["art-museum", "a gallery room in your browser"],
@@ -52,7 +53,7 @@ const ROWS: WorkRow[] = [
         slug,
         what,
         name: show?.name ?? project!.name,
-        role: project?.role ?? "Design engineering · web app",
+        role: project?.role ?? show?.role ?? "Design engineering · web app",
         year: project?.year,
         line: show?.line ?? project!.description,
         links: project ? projectLinks(slug) : [{ label: "live site", href: show!.href! }],

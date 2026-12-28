@@ -9,6 +9,8 @@
 export interface Showcase {
   slug: string;
   name: string;
+  /** Only for products without a case study, which carries its own. */
+  role?: string;
   /** One sentence: what it is, for whom. */
   line: string;
   /** Where the header link goes; omit for private work. */
@@ -74,6 +76,18 @@ export const SHOWCASE: Showcase[] = [
       "MoodMix input screen asking How are you feeling?",
       "A happy result with mood breakdown and a matching playlist",
       "How it works, and the seven moods MoodMix recognises",
+    ]),
+  },
+  {
+    slug: "yggdrasil",
+    name: "Yggdrasil",
+    role: "Full-stack · AI product",
+    line: "Turns any topic into a growing tree of lessons that wilts if you stop reviewing. Used by 78 people across campus.",
+    href: "https://yggdrasil-two.vercel.app",
+    linkLabel: "Live app",
+    external: true,
+    shots: rail("yggdrasil", [
+      "Yggdrasil home page, Grow your knowledge, one leaf at a time, beside a drawing of someone reading on a tree swing",
     ]),
   },
   {
