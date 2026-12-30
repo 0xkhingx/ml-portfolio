@@ -37,6 +37,7 @@ const ROW_ITEMS: [slug: string, what: string][] = [
   ["nigerian-lang-classifier", "spots Yoruba, Igbo, Hausa or Pidgin"],
   ["kynigma", "the site for a two-person studio"],
   ["art-museum", "a gallery room in your browser"],
+  ["again", "one day of sky, sunrise to sunrise"],
   ["attune", "ear training, a few minutes a day"],
   ["mnist-nn-scratch", "reads handwritten digits in plain NumPy"],
 ];

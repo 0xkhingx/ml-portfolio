@@ -144,6 +144,19 @@ export const SHOWCASE: Showcase[] = [
       "The Starry Night on a glass card in the gallery, with Van Gogh's other works curving away on either side",
     ]),
   },
+  {
+    slug: "again",
+    name: "Again",
+    line: "One day as a scroll story: a WebGL sky from sunrise through an eclipse, sunset and stars, and back to sunrise. Nothing to do, nothing to finish.",
+    href: "https://again-sky.vercel.app",
+    linkLabel: "Live app",
+    external: true,
+    icon: "/images/work/again/icon.svg",
+    shots: rail("again", [
+      "Again at sunrise: The sun's up again, over a city skyline reflected in water",
+      "Mid-morning sky asking What sounds nice today?, with A long walk, Something cold and Doing nothing",
+    ]),
+  },
 ];
 
 export const HOME_SHOWCASE = ["matchday", "architektureart", "moodmix", "kynigma"];
