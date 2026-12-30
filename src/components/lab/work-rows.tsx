@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { HandNote } from "@/components/lab/hand-note";
 import { TextLink } from "@/components/ui/text-link";
 
@@ -21,10 +21,6 @@ export interface WorkRow {
   line: string;
   links: WorkLink[];
   image?: { src: string; alt: string };
-  /** Stands in for the thumbnail when there is no screenshot. */
-  icon?: string;
-  /** The live thing itself, shown instead of a screenshot. */
-  demo?: ReactNode;
   status: keyof typeof STATUS;
 }
 
@@ -55,9 +51,6 @@ export function WorkRows({ rows }: { rows: WorkRow[] }) {
                 <span className="relative grid h-8 w-12 shrink-0 place-items-center overflow-hidden rounded-md bg-lilac ring-1 ring-white/10">
                   {row.image ? (
                     <Image src={row.image.src} alt="" fill sizes="48px" className="object-cover object-top" />
-                  ) : row.icon ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- tiny local icon, no optimisation needed
-                    <img src={row.icon} alt="" className="h-5 w-5 object-contain" />
                   ) : (
                     <span className="font-mono text-[11px] text-accent">{row.name[0]}</span>
                   )}
@@ -87,9 +80,7 @@ export function WorkRows({ rows }: { rows: WorkRow[] }) {
                     <div className="px-3 pb-4 pt-1">
                       <p className="font-mono text-[12px] text-ink">{[row.role, row.year, STATUS[row.status]].filter(Boolean).join(" · ")}</p>
                       <p className="mt-2 text-pretty text-ink">{row.line}</p>
-                      {row.demo ? (
-                        <div className="mx-auto mt-4 aspect-[4/5] max-w-[320px] overflow-hidden rounded-lg ring-1 ring-white/10">{row.demo}</div>
-                      ) : row.image ? (
+                      {row.image ? (
                         <div className="relative mt-4 aspect-[16/10] overflow-hidden rounded-lg ring-1 ring-white/10">
                           <Image src={row.image.src} alt={row.image.alt} fill sizes="(max-width: 680px) 100vw, 620px" className="object-cover object-top" />
                         </div>

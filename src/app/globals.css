@@ -137,9 +137,9 @@ body::before {
   mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
 
-/* The track holds three identical sets, so moving by one set loops without a jump. */
+/* The track holds four identical sets, so moving by one set loops without a jump. */
 .marquee-track {
-  animation: marquee 45s linear infinite;
+  animation: marquee 34s linear infinite;
 }
 
 .marquee:hover .marquee-track,
@@ -149,7 +149,7 @@ body::before {
 
 @keyframes marquee {
   to {
-    transform: translateX(calc(-100% / 3));
+    transform: translateX(-25%);
   }
 }
 

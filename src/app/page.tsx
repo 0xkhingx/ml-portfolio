@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BookCallTrigger } from "@/components/booking/book-call";
-import { LightCardEmbed } from "@/components/lab/light-card/light-card-embed";
 import { Marquee } from "@/components/lab/marquee";
 import { WorkRows, type WorkLink, type WorkRow } from "@/components/lab/work-rows";
 import { Section } from "@/components/ui/section";
@@ -25,60 +24,42 @@ const projectLinks = (slug: string): WorkLink[] => {
 };
 
 /** The moving strip, in order. Names, screens and links come from SHOWCASE. */
-const FEATURES = ["moodmix", "matchday", "architektureart", "solar-system"].map(
+const FEATURES = ["moodmix", "matchday", "architektureart"].map(
   (slug) => SHOWCASE.find((p) => p.slug === slug)!,
 );
-/** Solar System opens on Earth, its best screen; the rest use their first. */
-const FEATURE_SHOT: Record<string, number> = { "solar-system": 2 };
 
-/** The rest of the work, as rows that unfold: slug, then what it does in a few words. */
+/** The rest of the work, as rows that unfold: slug, then what it does in a few words. Concept work goes on /playbook. */
 const ROW_ITEMS: [slug: string, what: string][] = [
   ["yggdrasil", "grows any topic into a tree of lessons"],
   ["nigerian-lang-classifier", "spots Yoruba, Igbo, Hausa or Pidgin"],
   ["kynigma", "the site for a two-person studio"],
-  ["art-museum", "a gallery room in your browser"],
-  ["again", "one day of sky, sunrise to sunrise"],
   ["attune", "ear training, a few minutes a day"],
   ["mnist-nn-scratch", "reads handwritten digits in plain NumPy"],
 ];
 
-const ROWS: WorkRow[] = [
-  ...ROW_ITEMS.flatMap(([slug, what]): WorkRow[] => {
-    const show = SHOWCASE.find((p) => p.slug === slug);
-    const project = getProjectBySlug(slug);
-    if (!show && !project) return [];
-    const cover = project?.cover ? { src: project.cover, alt: `${project.name} preview` } : undefined;
-    return [
-      {
-        slug,
-        what,
-        name: show?.name ?? project!.name,
-        role: project?.role ?? show?.role ?? "Design engineering · web app",
-        year: project?.year,
-        line: show?.line ?? project!.description,
-        links: project ? projectLinks(slug) : [{ label: "live site", href: show!.href! }],
-        image: show?.shots[0] ?? cover,
-        status: show?.status ? "building" : project?.liveUrl || show?.external ? "live" : "code",
-      },
-    ];
-  }),
-  {
-    slug: "light-card",
-    what: "a lamp that follows your clock",
-    name: "Light card",
-    role: "UI component",
-    year: "2026",
-    line: "A lighting-control card whose light follows the time of day, from a peach sunrise to a sleeping moon under stars. Play the day, or poke the sun.",
-    links: [{ label: "code", href: "https://github.com/0xkhingx/light-card" }],
-    icon: "/images/work/light-card/icon.svg",
-    demo: <LightCardEmbed />,
-    status: "code",
-  },
-];
+const ROWS: WorkRow[] = ROW_ITEMS.flatMap(([slug, what]): WorkRow[] => {
+  const show = SHOWCASE.find((p) => p.slug === slug);
+  const project = getProjectBySlug(slug);
+  if (!show && !project) return [];
+  const cover = project?.cover ? { src: project.cover, alt: `${project.name} preview` } : undefined;
+  return [
+    {
+      slug,
+      what,
+      name: show?.name ?? project!.name,
+      role: project?.role ?? show?.role ?? "Design engineering · web app",
+      year: project?.year,
+      line: show?.line ?? project!.description,
+      links: project ? projectLinks(slug) : [{ label: "live site", href: show!.href! }],
+      image: show?.shots[0] ?? cover,
+      status: show?.status ? "building" : project?.liveUrl || show?.external ? "live" : "code",
+    },
+  ];
+});
 
 /** Just a screen and a name; the whole card is the link. */
 function FeatureCard({ project, copy = false }: { project: Showcase; copy?: boolean }) {
-  const image = project.shots[FEATURE_SHOT[project.slug] ?? 0];
+  const image = project.shots[0];
   return (
     <Link
       href={project.href!}

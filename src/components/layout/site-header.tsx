@@ -7,6 +7,7 @@ import { RESUME_URL } from "@/data/socials";
 
 const NAV = [
   { label: "work", href: "/work" },
+  { label: "playbook", href: "/playbook" },
   { label: "writing", href: "/writing" },
 ];
 
@@ -17,7 +18,7 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="flex items-start justify-between gap-6">
+    <header className="flex flex-col items-start gap-5 sm:flex-row sm:justify-between sm:gap-6">
       <Link
         href="/"
         aria-label="Dre, home"

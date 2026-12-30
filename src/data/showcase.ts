@@ -105,23 +105,6 @@ export const SHOWCASE: Showcase[] = [
     ]),
   },
   {
-    slug: "solar-system",
-    name: "Solar System",
-    line: "An interactive tour from the Big Bang to the surface of eight worlds, with Earth lit by where the Sun really is right now.",
-    href: "https://solar-system-three-swart.vercel.app",
-    linkLabel: "Live app",
-    external: true,
-    icon: "/images/work/solar-system/icon.svg",
-    shots: rail("solar-system", [
-      "The story of everything: the universe timeline at the first stars, 100 million years in",
-      "The Solar System hub with the Sun and eight planets on their orbits",
-      "Earth with live day and night, city lights on the dark side",
-      "The Himalaya highlighted on Earth beside the list of eight landing sites",
-      "Landing on Mount Everest with gravity, day length and surface facts",
-      "Saturn with its rings and moons, and an about panel",
-    ]),
-  },
-  {
     slug: "attune",
     name: "Attune",
     line: "Ear training and sight reading in a few focused minutes a day.",
@@ -131,31 +114,6 @@ export const SHOWCASE: Showcase[] = [
     shots: rail("attune", [
       "Attune home page, A musical ear, one round at a time, with a playable interval drill",
     ], "v2"),
-  },
-  {
-    slug: "art-museum",
-    name: "Art Museum",
-    line: "A spatial, visionOS-style gallery in the browser: Van Gogh, Monet and Hokusai on bent glass cards in a room.",
-    href: "https://art-museum-olive.vercel.app",
-    linkLabel: "Live app",
-    external: true,
-    icon: "/images/work/art-museum/icon.svg",
-    shots: rail("art-museum", [
-      "The Starry Night on a glass card in the gallery, with Van Gogh's other works curving away on either side",
-    ]),
-  },
-  {
-    slug: "again",
-    name: "Again",
-    line: "One day as a scroll story: a WebGL sky from sunrise through an eclipse, sunset and stars, and back to sunrise. Nothing to do, nothing to finish.",
-    href: "https://again-sky.vercel.app",
-    linkLabel: "Live app",
-    external: true,
-    icon: "/images/work/again/icon.svg",
-    shots: rail("again", [
-      "Again at sunrise: The sun's up again, over a city skyline reflected in water",
-      "Mid-morning sky asking What sounds nice today?, with A long walk, Something cold and Doing nothing",
-    ]),
   },
 ];
 

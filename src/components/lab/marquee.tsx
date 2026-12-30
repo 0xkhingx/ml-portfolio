@@ -2,8 +2,8 @@
 
 import type { ReactNode } from "react";
 
-// shortcut: three sets of ~1280px cover screens up to about 2560px wide, add a set for wider ones.
-const SETS = [0, 1, 2];
+// shortcut: four sets of ~960px cover screens up to about 2880px wide, add a set for wider ones.
+const SETS = [0, 1, 2, 3];
 
 /**
  * Cards drifting slowly across the full page width, looping without a seam.

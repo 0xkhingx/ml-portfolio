@@ -13,6 +13,7 @@ Personal portfolio of **Ogundele Oluwadamilare (0xkhingx)**, a software engineer
 | `/` | Intro, a moving strip of featured work, rows for the rest, experience, latest writing |
 | `/work` | Every product with a screenshot, more projects, side builds |
 | `/work/[slug]` | Case studies |
+| `/playbook` | Concept and interaction work as short looping clips |
 | `/writing` | Markdown posts (rendered with syntax highlighting), shareable links |
 | `/contact` | Redirects to the footer contact block; booking opens Cal.com |
 
@@ -49,7 +50,7 @@ npm run build    # production build
 ## Content workflow
 
 - Writing posts live in `src/content/posts/` as Markdown; metadata helpers in `src/lib/` (`posts.ts`, `post-utils.ts`, `markdown.ts`).
-- Project/experience data lives in `src/data/` (`projects.ts`, `experience.ts`, `showcase.ts`, `side-builds.ts`, `socials.ts`): edit data, not markup, to update the site.
+- Project/experience data lives in `src/data/` (`projects.ts`, `experience.ts`, `showcase.ts`, `side-builds.ts`, `playbook.ts`, `socials.ts`): edit data, not markup, to update the site.
 - Booking link is a single source of truth in `src/data/booking.ts` (`CAL_LINK`).
 
 ## Deploy
