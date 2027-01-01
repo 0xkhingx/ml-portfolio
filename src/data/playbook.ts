@@ -20,6 +20,15 @@ export interface Play {
 
 export const CONCEPTS: Play[] = [
   {
+    slug: "crumple",
+    name: "Crumple",
+    line: "A delete button made of paper. Nothing is gone until you throw it in the bin.",
+    play: "Drag a page, hold still to crumple it, then throw it.",
+    alt: "A to do list is dragged across a desk, crumpled into a ball and thrown in a round bin, then it flies back out and unfolds with its creases still there",
+    href: "https://crumple-delete.vercel.app",
+    wide: true,
+  },
+  {
     slug: "sundown",
     name: "Sundown",
     line: "A dark mode switch with the sun on one side and the moon on the other.",
