@@ -20,6 +20,31 @@ export interface Play {
 
 export const CONCEPTS: Play[] = [
   {
+    slug: "sundown",
+    name: "Sundown",
+    line: "A dark mode switch with the sun on one side and the moon on the other.",
+    play: "Roll it over slowly, or tap the wall to throw sparks.",
+    alt: "A burning sun rolls along a slot full of clouds, turns over and becomes the moon as the wall goes from day to sunset to a starry night",
+    href: "https://sundown-toggle.vercel.app",
+    wide: true,
+  },
+  {
+    slug: "lights-back",
+    name: "Light's back",
+    line: "A dark mode switch for anyone who has lived with power cuts.",
+    play: "Drag the bulb and leave it halfway.",
+    alt: "A hanging bulb slides along a slot and dims, and the street of houses below loses power one by one until it comes back on",
+    href: "https://lights-back-toggle.vercel.app",
+  },
+  {
+    slug: "moths",
+    name: "Moths",
+    line: "A dark mode switch with a cloud of moths living around the lamp.",
+    play: "Turn the lamp off, then move your hand around.",
+    alt: "Moths gathered on a paper lamp scatter as it goes dark, their dust turning into stars, then come back when it lights up",
+    href: "https://moths-toggle.vercel.app",
+  },
+  {
     slug: "loose-ends",
     name: "loose ends",
     line: "A dating page made of thread. Each answer two people share pulls their ends closer.",
